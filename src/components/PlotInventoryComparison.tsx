@@ -3,7 +3,7 @@
 import React, { useState } from "react";
 import { ArrowRight, CheckCircle2, XCircle } from "lucide-react";
 
-type PlotStatus = "Paid" | "Awaiting" | "Available" | "Reserved";
+type PlotStatus = "Paid" | "Awaiting" | "Booked" | "Available";
 
 interface PlotTile {
   id: string;
@@ -22,13 +22,13 @@ const BLOCK_C_PLOTS: PlotTile[] = [
   { id: "C-04", size: "10 Marla", status: "Available", consumerNo: "—", paidAmount: "PKR 0", awaitingAmount: "PKR 0", note: "Open for booking · Ready file" },
   { id: "C-05", size: "7 Marla", status: "Paid", consumerNo: "9042-408805", paidAmount: "PKR 3,400,000", awaitingAmount: "PKR 0", note: "Bank confirmed via HBL" },
   { id: "C-06", size: "7 Marla", status: "Awaiting", consumerNo: "9042-408806", paidAmount: "PKR 2,150,000", awaitingAmount: "PKR 320,000", note: "Development charge slip due" },
-  { id: "C-07", size: "7 Marla", status: "Reserved", consumerNo: "9042-408807", paidAmount: "PKR 500,000", awaitingAmount: "PKR 250,000", note: "Token received · Dealer hold" },
+  { id: "C-07", size: "7 Marla", status: "Booked", consumerNo: "9042-408807", paidAmount: "PKR 500,000", awaitingAmount: "PKR 250,000", note: "Advance paid · Installment plan active" },
   { id: "C-08", size: "7 Marla · Park", status: "Paid", consumerNo: "9042-408808", paidAmount: "PKR 3,750,000", awaitingAmount: "PKR 0", note: "Park-facing premium settled" },
   { id: "C-09", size: "5 Marla", status: "Available", consumerNo: "—", paidAmount: "PKR 0", awaitingAmount: "PKR 0", note: "Open for booking · Ready file" },
   { id: "C-10", size: "5 Marla", status: "Paid", consumerNo: "9042-408810", paidAmount: "PKR 2,400,000", awaitingAmount: "PKR 0", note: "Full payment settled" },
   { id: "C-11", size: "5 Marla", status: "Awaiting", consumerNo: "9042-408811", paidAmount: "PKR 1,800,000", awaitingAmount: "PKR 220,000", note: "Monthly voucher awaiting bank" },
   { id: "C-12", size: "5 Marla", status: "Paid", consumerNo: "9042-408812", paidAmount: "PKR 2,400,000", awaitingAmount: "PKR 0", note: "Bank confirmed · Receipt issued" },
-  { id: "C-13", size: "10 Marla", status: "Reserved", consumerNo: "9042-408813", paidAmount: "PKR 750,000", awaitingAmount: "PKR 450,000", note: "Down payment voucher active" },
+  { id: "C-13", size: "10 Marla", status: "Booked", consumerNo: "9042-408813", paidAmount: "PKR 750,000", awaitingAmount: "PKR 450,000", note: "Advance recorded · Monthly installments" },
   { id: "C-14", size: "10 Marla · Corner", status: "Paid", consumerNo: "9042-408814", paidAmount: "PKR 4,850,000", awaitingAmount: "PKR 0", note: "Bank confirmed · Consumer 9042-408912" },
   { id: "C-15", size: "10 Marla", status: "Available", consumerNo: "—", paidAmount: "PKR 0", awaitingAmount: "PKR 0", note: "Open for booking · Ready file" },
   { id: "C-16", size: "10 Marla", status: "Awaiting", consumerNo: "9042-408816", paidAmount: "PKR 3,900,000", awaitingAmount: "PKR 470,500", note: "Possession fee voucher issued" },
@@ -38,14 +38,14 @@ const STATUS_TILE_STYLE: Record<PlotStatus, string> = {
   Paid: "bg-[#1B7C63] text-[#F5F4EE] border-[#135047] hover:bg-[#135047]",
   Awaiting: "bg-[#F2A93B] text-[#0B2E2A] border-[#d99124] hover:bg-[#e59b2d]",
   Available: "bg-[#F5F4EE] text-[#0B2E2A] border-[#DAD8CC] hover:border-[#0B2E2A]",
-  Reserved: "bg-[#0B2E2A] text-[#F5F4EE] border-[#0B2E2A] hover:bg-[#135047]",
+  Booked: "bg-[#0B2E2A] text-[#F5F4EE] border-[#0B2E2A] hover:bg-[#135047]",
 };
 
 const STATUS_BADGE_STYLE: Record<PlotStatus, string> = {
   Paid: "bg-[#E3F3EE] text-[#135047]",
   Awaiting: "bg-[#FDF1DC] text-[#8C5B0D]",
   Available: "bg-[#ECEAE2] text-[#4A5653]",
-  Reserved: "bg-white/15 text-[#F5F4EE]",
+  Booked: "bg-white/15 text-[#F5F4EE]",
 };
 
 const OLD_WAY_ITEMS = [
@@ -108,7 +108,7 @@ export function PlotInventoryComparison({ onBookDemo }: PlotInventoryComparisonP
                 </p>
               </div>
               <div className="flex flex-wrap items-center gap-1.5">
-                {(["All", "Paid", "Awaiting", "Available", "Reserved"] as const).map((tab) => (
+                {(["All", "Paid", "Awaiting", "Booked", "Available"] as const).map((tab) => (
                   <button
                     key={tab}
                     type="button"
@@ -159,7 +159,7 @@ export function PlotInventoryComparison({ onBookDemo }: PlotInventoryComparisonP
                 <span className="h-2.5 w-2.5 rounded-sm bg-[#F5F4EE] border border-[#DAD8CC]" /> Available
               </span>
               <span className="inline-flex items-center gap-1.5">
-                <span className="h-2.5 w-2.5 rounded-sm bg-[#0B2E2A]" /> Reserved
+                <span className="h-2.5 w-2.5 rounded-sm bg-[#0B2E2A]" /> Booked
               </span>
             </div>
           </div>
@@ -248,11 +248,11 @@ export function PlotInventoryComparison({ onBookDemo }: PlotInventoryComparisonP
                 With Plotly
               </span>
               <span className="rounded-full bg-[#135047] border border-white/15 px-3 py-1 text-[11px] font-semibold text-[#F5F4EE]">
-                Bank-Verified
+                Centralized Platform
               </span>
             </div>
             <h3 className="font-display-h3 mt-3 text-[22px] text-[#F5F4EE]">
-              One Ledger &amp; Consumer Vouchers
+              One Complete Housing Society System
             </h3>
             <ul className="mt-5 space-y-3 border-t border-white/15 pt-5 text-[14px] text-[#F5F4EE]/90">
               {PLOTLY_WAY_ITEMS.map((item) => (

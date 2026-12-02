@@ -201,7 +201,7 @@ export function DemoModal({ open, initialMode = "portal", onClose }: DemoModalPr
                 Book a 10-min walkthrough.
               </h2>
               <p className="mt-1.5 text-[15px] text-[#4A5653]">
-                See a live demo for your society and get exact pricing for your plot count.
+                See a live demo for your society and get module-based pricing for the features you activate.
               </p>
             </div>
 

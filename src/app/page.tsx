@@ -23,12 +23,12 @@ import { PlotInventoryComparison } from "@/components/PlotInventoryComparison";
 import { DemoModal, type ModalMode } from "@/components/DemoModal";
 import { WhatsAppFloat } from "@/components/WhatsAppFloat";
 import { JsonLd } from "@/components/JsonLd";
-import { FAQS, PRICING_PLANS, TESTIMONIALS, WORKFLOW_STEPS } from "@/data/plotlyData";
+import { FAQS, PRICING_PLANS, TARGET_AUDIENCES, WORKFLOW_STEPS } from "@/data/plotlyData";
 
 gsap.registerPlugin(ScrollTrigger);
 
 const ABOUT_STATEMENT =
-  "One central record of every plot, customer, and installment so a balance is never a guess.";
+  "Manage plots, customers, bookings, installments, refunds, employees, expenses and reports from one centralized platform.";
 
 export default function HomePage() {
   const [modalOpen, setModalOpen] = useState(false);
@@ -65,16 +65,6 @@ export default function HomePage() {
         stagger: 0.08,
         delay: 0.82,
         ease: "power3.out",
-      });
-
-      // Continuous subtle float on Estate/Leon-inspired hero KPI cards
-      gsap.to(".hero-float", {
-        y: -7,
-        duration: 2.8,
-        repeat: -1,
-        yoyo: true,
-        ease: "sine.inOut",
-        stagger: 0.4,
       });
 
       // Rotating circular showreel/scroll badge (Precision-Drop motif)
@@ -199,25 +189,24 @@ export default function HomePage() {
               <div className="hero-stagger flex flex-wrap items-center justify-between gap-4">
                 <div className="inline-flex items-center gap-2.5 rounded-full border border-white/15 bg-[#135047]/60 px-4 py-1.5 text-[12px] font-semibold uppercase tracking-[0.1em] text-[#F5F4EE]">
                   <span className="h-2 w-2 rounded-full bg-[#F2A93B]" />
-                  <span>Housing Society Software · Pakistan</span>
+                  <span>Complete Housing Society Management Software</span>
                 </div>
-                <span className="text-[13px] font-medium text-[#F5F4EE]/80 tabular-nums">
-                  Designed with input from operational officers managing 500+ plots
+                <span className="text-[13px] font-medium text-[#F5F4EE]/80">
+                  For Owners, Administrators, Plot Developers &amp; Management Companies
                 </span>
               </div>
 
               {/* Split Giant Headline (Brand Identity Page 3 & 4) */}
               <div className="hero-stagger mt-7 sm:mt-10 grid grid-cols-1 lg:grid-cols-12 gap-6 items-end">
-                <div className="lg:col-span-8">
-                  <h1 className="font-display-h1 text-[42px] sm:text-[62px] lg:text-[74px] text-[#F5F4EE]">
-                    Know what is paid.
-                    <br />
-                    <span className="text-[#F2A93B]">Chase what is not.</span>
+                <div className="lg:col-span-7">
+                  <h1 className="font-display-h1 text-[38px] sm:text-[54px] lg:text-[64px] text-[#F5F4EE]">
+                    Manage Your Entire Housing Society Business{" "}
+                    <span className="text-[#F2A93B]">in One Place.</span>
                   </h1>
                 </div>
-                <div className="lg:col-span-4">
+                <div className="lg:col-span-5">
                   <p className="text-[16px] sm:text-[18px] text-[#F5F4EE]/80 leading-[1.6]">
-                    One record of every plot, customer, and installment, so a balance is never a guess. Replace scattered Excel sheets with bank-confirmed vouchers.
+                    From plot inventory and customer bookings to installments, refunds, staff management and financial reporting. Plotly simplifies every operation of your housing society through one centralized platform.
                   </p>
                 </div>
               </div>
@@ -231,23 +220,22 @@ export default function HomePage() {
                       onClick={openDemo}
                       className="group inline-flex items-center gap-3 rounded-full bg-[#F2A93B] hover:bg-[#e59b2d] text-[#0B2E2A] pl-6 pr-2.5 py-2 text-[15px] sm:text-[16px] font-semibold transition-all cursor-pointer shadow-[0_8px_28px_rgba(242,169,59,0.3)]"
                     >
-                      <span>Book a 10-min walkthrough</span>
+                      <span>Book a Free Demo</span>
                       <span className="flex h-9 w-9 items-center justify-center rounded-full bg-[#0B2E2A] text-[#F5F4EE] transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5">
                         <ArrowUpRight className="h-4 w-4" />
                       </span>
                     </button>
 
-                    <button
-                      type="button"
-                      onClick={openPortal}
+                    <a
+                      href="#modules"
                       className="inline-flex items-center gap-2 rounded-full border border-white/25 hover:border-white/55 bg-white/5 hover:bg-white/10 px-5 py-3 text-[14px] font-medium text-[#F5F4EE] transition-colors cursor-pointer"
                     >
-                      <span>Open System Portal</span>
+                      <span>Explore Features</span>
                       <ArrowRight className="h-4 w-4" />
-                    </button>
+                    </a>
                   </div>
                   <p className="text-[13px] text-[#F5F4EE]/75 tabular-nums">
-                    Plans start from <strong className="text-[#F2A93B] font-semibold">PKR 8,000/month</strong> for up to 150 plots · 30-second inquiry
+                    Pricing tailored to the <strong className="text-[#F2A93B] font-semibold">modules your society activates</strong> · 30-second inquiry
                   </p>
                 </div>
 
@@ -276,38 +264,38 @@ export default function HomePage() {
 
                   <div className="flex items-center gap-6 tabular-nums border-l border-white/15 pl-6">
                     <div>
-                      <div className="text-[24px] sm:text-[28px] font-semibold text-[#F5F4EE]">0</div>
+                      <div className="text-[24px] sm:text-[28px] font-semibold text-[#F5F4EE]">12</div>
                       <div className="text-[11px] uppercase tracking-[0.06em] text-[#F5F4EE]/65">
-                        Double bookings
+                        Core Modules
                       </div>
                     </div>
                     <div>
                       <div className="text-[24px] sm:text-[28px] font-semibold text-[#F2A93B]">14</div>
                       <div className="text-[11px] uppercase tracking-[0.06em] text-[#F5F4EE]/65">
-                        Audit PDFs
+                        Reports
                       </div>
                     </div>
                     <div className="hidden sm:block">
-                      <div className="text-[24px] sm:text-[28px] font-semibold text-[#1B7C63]">100%</div>
+                      <div className="text-[24px] sm:text-[28px] font-semibold text-[#1B7C63]">4</div>
                       <div className="text-[11px] uppercase tracking-[0.06em] text-[#F5F4EE]/65">
-                        Bank-locked Paid
+                        User Roles
                       </div>
                     </div>
                   </div>
                 </div>
               </div>
 
-              {/* Framed Architectural Diorama Stage with Cursor Survey Spotlight (Precision-Drop mask + Estate cards) */}
+              {/* Framed Architectural Diorama Stage with Society Management Dashboard Overlay */}
               <div
                 ref={heroVisualRef}
                 onMouseMove={handleHeroMouseMove}
                 onMouseLeave={() => setSpot((s) => ({ ...s, active: false }))}
-                className="hero-stagger relative mt-8 sm:mt-10 rounded-[24px] overflow-hidden border border-white/15 bg-[#0F1C1A] aspect-[16/9] sm:aspect-[21/9]"
+                className="hero-stagger relative mt-8 sm:mt-10 rounded-[24px] overflow-hidden border border-white/15 bg-[#0F1C1A] p-4 sm:p-6 lg:p-8"
               >
                 <img
                   src="/images/scene-hero.jpg"
-                  alt="Isometric housing society diorama showing blocks, roads, and amber booked corner plot"
-                  className="h-full w-full object-cover"
+                  alt="Housing society layout with blocks, roads, and plots"
+                  className="absolute inset-0 h-full w-full object-cover opacity-35"
                 />
 
                 {/* Cursor Survey Spotlight Overlay (Precision-Drop cursor mask effect) */}
@@ -318,34 +306,63 @@ export default function HomePage() {
                     background: `radial-gradient(240px circle at ${spot.x}% ${spot.y}%, rgba(242, 169, 59, 0.24), rgba(27, 124, 99, 0.12) 45%, transparent 72%)`,
                   }}
                 />
-                <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#0B2E2A]/80 via-transparent to-[#0B2E2A]/20" />
+                <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#0B2E2A]/90 via-[#0B2E2A]/55 to-[#0B2E2A]/45" />
 
-                {/* Floating Estate-Style Corner Card (Bottom Left) */}
-                <div className="hero-float hidden sm:flex absolute bottom-5 left-5 rounded-2xl border border-[#DAD8CC] bg-[#FFFFFF]/95 backdrop-blur-md p-4 text-[#0F1C1A] shadow-xl max-w-[300px] flex-col gap-2">
-                  <div className="flex items-center justify-between gap-4">
-                    <span className="text-[11px] font-semibold uppercase tracking-[0.08em] text-[#1B7C63]">
-                      Homes scheme · Block C
+                {/* Complete Society Management Dashboard Preview */}
+                <div className="relative z-10 rounded-2xl border border-white/15 bg-[#0B2E2A]/88 backdrop-blur-md p-4 sm:p-6 shadow-2xl">
+                  <div className="flex flex-wrap items-center justify-between gap-3 border-b border-white/15 pb-3.5">
+                    <div>
+                      <div className="text-[11px] font-semibold uppercase tracking-[0.09em] text-[#F2A93B]">
+                        SOCIETY OVERVIEW DASHBOARD
+                      </div>
+                      <div className="text-[15px] sm:text-[17px] font-semibold text-[#F5F4EE] mt-0.5">
+                        Central Operations · Homes &amp; City Schemes
+                      </div>
+                    </div>
+                    <span className="inline-flex items-center gap-1.5 rounded-full bg-[#135047] border border-white/15 px-3 py-1 text-[11px] font-semibold text-[#F5F4EE]">
+                      Role-Based Admin View
                     </span>
-                    <span className="inline-flex items-center gap-1.5 rounded-full bg-[#E3F3EE] px-2.5 py-0.5 text-[11px] font-semibold text-[#135047]">
-                      <span className="h-1.5 w-1.5 rounded-full bg-[#1B7C63]" /> Paid
-                    </span>
                   </div>
-                  <div className="text-[17px] font-semibold text-[#0B2E2A] tabular-nums">
-                    Plot 14 · PKR 4,850,000 received
-                  </div>
-                  <div className="text-[12px] text-[#4A5653] tabular-nums">
-                    Bank confirmed · Consumer no. 9042-408912
-                  </div>
-                </div>
 
-                {/* Floating Awaiting Corner Card (Bottom Right) */}
-                <div className="hero-float absolute bottom-3 right-3 sm:bottom-5 sm:right-5 rounded-2xl border border-white/20 bg-[#0B2E2A]/90 backdrop-blur-md px-4 py-3 text-[#F5F4EE] shadow-xl">
-                  <div className="flex items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.08em] text-[#F2A93B]">
-                    <span className="h-2 w-2 rounded-full bg-[#F2A93B]" />
-                    <span>Voucher Issued · Awaiting</span>
+                  {/* 7 Core Society Metrics */}
+                  <div className="mt-4 grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-7 gap-3 tabular-nums">
+                    {[
+                      { label: "Total Projects", value: "2 Schemes", accent: "text-[#F5F4EE]" },
+                      { label: "Total Plots", value: "1,240", accent: "text-[#F5F4EE]" },
+                      { label: "Booked Plots", value: "892", accent: "text-[#1B7C63]" },
+                      { label: "Available Plots", value: "348", accent: "text-[#F2A93B]" },
+                      { label: "Total Customers", value: "764", accent: "text-[#F5F4EE]" },
+                      { label: "Installment Collections", value: "PKR 48.5M", accent: "text-[#E3F3EE]" },
+                      { label: "Pending Amounts", value: "PKR 12.4M", accent: "text-[#F2A93B]" },
+                    ].map((kpi) => (
+                      <div
+                        key={kpi.label}
+                        className="rounded-xl border border-white/10 bg-[#135047]/45 p-3"
+                      >
+                        <div className="text-[11px] text-[#F5F4EE]/65 leading-tight">{kpi.label}</div>
+                        <div className={`mt-1.5 text-[16px] sm:text-[18px] font-semibold ${kpi.accent}`}>
+                          {kpi.value}
+                        </div>
+                      </div>
+                    ))}
                   </div>
-                  <div className="mt-1 text-[16px] sm:text-[18px] font-semibold tabular-nums">
-                    PKR 1,240,500 awaiting
+
+                  {/* Recent Activities Strip */}
+                  <div className="mt-4 rounded-xl border border-white/10 bg-[#0F1C1A]/65 p-3.5">
+                    <div className="text-[11px] font-semibold uppercase tracking-[0.08em] text-[#F2A93B] mb-2.5">
+                      Recent Activities
+                    </div>
+                    <div className="grid grid-cols-1 md:grid-cols-3 gap-2.5 text-[12px] text-[#F5F4EE]/85">
+                      <div className="rounded-lg bg-[#135047]/40 px-3 py-2 border border-white/10">
+                        <span className="font-semibold text-[#F5F4EE]">Booking Recorded:</span> Plot C-14 (10 Marla) booked with advance &amp; voucher issued
+                      </div>
+                      <div className="rounded-lg bg-[#135047]/40 px-3 py-2 border border-white/10">
+                        <span className="font-semibold text-[#F5F4EE]">Installment &amp; Charges:</span> Monthly installment + Development Charges added for Block B
+                      </div>
+                      <div className="rounded-lg bg-[#135047]/40 px-3 py-2 border border-white/10">
+                        <span className="font-semibold text-[#F5F4EE]">Operations:</span> Petty cash receipt attached · Dealer commission logged
+                      </div>
+                    </div>
                   </div>
                 </div>
               </div>
@@ -360,38 +377,38 @@ export default function HomePage() {
           <div className="mx-auto max-w-[1360px] px-4 sm:px-6 lg:px-8 py-6">
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 lg:gap-8">
               <div className="flex items-start gap-3">
-                <ShieldCheck className="h-5 w-5 text-[#1B7C63] shrink-0 mt-0.5" />
-                <div>
-                  <div className="text-[14px] font-semibold text-[#0B2E2A]">Bank-Locked Paid</div>
-                  <p className="text-[13px] text-[#4A5653] mt-0.5">
-                    Collection totals update only after bank confirmation.
-                  </p>
-                </div>
-              </div>
-              <div className="flex items-start gap-3">
                 <Building2 className="h-5 w-5 text-[#1B7C63] shrink-0 mt-0.5" />
                 <div>
-                  <div className="text-[14px] font-semibold text-[#0B2E2A]">Zero Double Bookings</div>
+                  <div className="text-[14px] font-semibold text-[#0B2E2A]">Central Plot &amp; Project Records</div>
                   <p className="text-[13px] text-[#4A5653] mt-0.5">
-                    One active file per plot with full transfer history.
+                    Manage projects, blocks, and unique plots with booked vs available status.
                   </p>
                 </div>
               </div>
               <div className="flex items-start gap-3">
                 <FileCheck2 className="h-5 w-5 text-[#1B7C63] shrink-0 mt-0.5" />
                 <div>
-                  <div className="text-[14px] font-semibold text-[#0B2E2A]">14 Audit-Ready PDFs</div>
+                  <div className="text-[14px] font-semibold text-[#0B2E2A]">Bookings, Installments &amp; Refunds</div>
                   <p className="text-[13px] text-[#4A5653] mt-0.5">
-                    Vouchers, plot ledgers, defaulters &amp; bank statements.
+                    Handle advances, monthly installments, extra charges, and plot-releasing refunds.
                   </p>
                 </div>
               </div>
               <div className="flex items-start gap-3">
                 <Users className="h-5 w-5 text-[#1B7C63] shrink-0 mt-0.5" />
                 <div>
-                  <div className="text-[14px] font-semibold text-[#0B2E2A]">1-Day Society Setup</div>
+                  <div className="text-[14px] font-semibold text-[#0B2E2A]">Staff, Expenses, Loans &amp; Land</div>
                   <p className="text-[13px] text-[#4A5653] mt-0.5">
-                    Import existing Excel plot sheets and go live fast.
+                    Track dealer commissions, salaries, petty cash receipts, loans, and investments.
+                  </p>
+                </div>
+              </div>
+              <div className="flex items-start gap-3">
+                <ShieldCheck className="h-5 w-5 text-[#1B7C63] shrink-0 mt-0.5" />
+                <div>
+                  <div className="text-[14px] font-semibold text-[#0B2E2A]">Reports &amp; Customer Portal</div>
+                  <p className="text-[13px] text-[#4A5653] mt-0.5">
+                    14 management reports plus self-service phone login for plot buyers.
                   </p>
                 </div>
               </div>
@@ -431,19 +448,19 @@ export default function HomePage() {
                 <div className="flex items-start justify-between gap-4">
                   <div>
                     <span className="inline-flex items-center gap-1.5 rounded-full bg-[#E3F3EE] px-3 py-1 text-[12px] font-semibold text-[#135047]">
-                      <CheckCircle2 className="h-3.5 w-3.5 text-[#1B7C63]" /> Paid · Bank Confirmed
+                      <CheckCircle2 className="h-3.5 w-3.5 text-[#1B7C63]" /> Centralized Operations
                     </span>
-                    <div className="font-display-h2 mt-4 text-[34px] sm:text-[42px] text-[#0B2E2A] tabular-nums">
-                      PKR 4,850,000
+                    <div className="font-display-h2 mt-4 text-[28px] sm:text-[34px] text-[#0B2E2A]">
+                      Every module in one place
                     </div>
                     <p className="mt-2 text-[16px] text-[#4A5653] leading-relaxed">
-                      Money counts as paid only after the bank confirms the voucher consumer number. Collection figures are never overstated.
+                      Replace scattered registers and Excel files. Projects, blocks, plots, customers, bookings, installments, refunds, commissions, staff salaries, petty cash, loans, and land investments all work together.
                     </p>
                   </div>
                 </div>
                 <div className="border-t border-[#DAD8CC] pt-4 flex items-center justify-between text-[13px] font-medium text-[#5B6663]">
-                  <span>Rule: Bank confirmation date = Collection date</span>
-                  <span className="text-[#1B7C63] font-semibold">Exact</span>
+                  <span>Rule: Configurable per society</span>
+                  <span className="text-[#1B7C63] font-semibold">12 Modules</span>
                 </div>
               </article>
 
@@ -451,19 +468,19 @@ export default function HomePage() {
                 <div className="flex items-start justify-between gap-4">
                   <div>
                     <span className="inline-flex items-center gap-1.5 rounded-full bg-[#FDF1DC] px-3 py-1 text-[12px] font-semibold text-[#8C5B0D]">
-                      <span className="h-2 w-2 rounded-full bg-[#F2A93B]" /> Awaiting · Voucher Issued
+                      <span className="h-2 w-2 rounded-full bg-[#F2A93B]" /> Visibility &amp; Control
                     </span>
-                    <div className="font-display-h2 mt-4 text-[34px] sm:text-[42px] text-[#0B2E2A] tabular-nums">
-                      PKR 1,240,500
+                    <div className="font-display-h2 mt-4 text-[28px] sm:text-[34px] text-[#0B2E2A]">
+                      Customer Portal &amp; 14 Reports
                     </div>
                     <p className="mt-2 text-[16px] text-[#4A5653] leading-relaxed">
-                      Every unconfirmed installment or extra charge slip stays clearly visible in Awaiting so follow-up happens on time.
+                      Customers log in with their registered phone number to view their own plots, installments, charges, receipts, and statements—while management generates screen and PDF reports on demand.
                     </p>
                   </div>
                 </div>
                 <div className="border-t border-[#DAD8CC] pt-4 flex items-center justify-between text-[13px] font-medium text-[#5B6663]">
-                  <span>Rule: Consumer number generated automatically</span>
-                  <span className="text-[#0B2E2A] font-semibold">Calm</span>
+                  <span>Rule: Role-based staff &amp; buyer isolation</span>
+                  <span className="text-[#0B2E2A] font-semibold">14 Reports</span>
                 </div>
               </article>
             </div>
@@ -483,15 +500,15 @@ export default function HomePage() {
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-end mb-12">
               <div className="lg:col-span-6">
                 <p className="text-[13px] font-semibold uppercase tracking-[0.1em] text-[#F2A93B]">
-                  ← BUILT FOR EVERY DESK IN THE OFFICE
+                  ← INSIDE THE PLATFORM
                 </p>
                 <h2 className="font-display-h2 mt-3 text-[34px] sm:text-[46px] text-[#F5F4EE]">
-                  The product’s own rule becomes the screen’s rule.
+                  One workspace for every housing society operation.
                 </h2>
               </div>
               <div className="lg:col-span-6 lg:text-right">
                 <p className="text-[17px] text-[#F5F4EE]/75 max-w-xl lg:ml-auto leading-[1.6]">
-                  Inspect how Plotly separates Paid from Awaiting, stamps every official voucher with a unique consumer number, and releases plots cleanly on refund.
+                  Explore how Plotly connects your society overview, projects and plot inventory, customer bookings and installments, refunds, staff, expenses, reports, and the Customer Portal.
                 </p>
               </div>
             </div>
@@ -503,23 +520,23 @@ export default function HomePage() {
               {[
                 {
                   icon: Building2,
-                  role: "Society Admin",
-                  detail: "Configure Homes & City schemes, blocks, plots, user roles, and full audit reports.",
+                  role: "Admin",
+                  detail: "Sets up projects, blocks, and plots, registers customers and bookings, manages users and roles, and views all reports.",
                 },
                 {
                   icon: Users,
-                  role: "Operational Officer",
-                  detail: "Scoped permissions per screen and action: add installments, print slips, zero unauthorized edits.",
-                },
-                {
-                  icon: FileCheck2,
-                  role: "Partner Bank",
-                  detail: "Connects via secure lookup to verify consumer numbers and confirm payments automatically.",
+                  role: "Staff Roles",
+                  detail: "Custom roles (such as Operational Officer) with only the screens and actions the admin allows.",
                 },
                 {
                   icon: ShieldCheck,
-                  role: "Plot Buyer Portal",
-                  detail: "Customers sign in with their registered phone number to inspect plots and download PDFs.",
+                  role: "Customer Portal",
+                  detail: "Plot buyers log in to view their own plots, installments, charges, receipts, plot statements, and print vouchers.",
+                },
+                {
+                  icon: FileCheck2,
+                  role: "Bank (Optional)",
+                  detail: "External integration that looks up vouchers and confirms payments when bank collection is enabled for a society.",
                 },
               ].map((item) => {
                 const Icon = item.icon;
@@ -550,15 +567,15 @@ export default function HomePage() {
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-end mb-14">
               <div className="lg:col-span-5">
                 <p className="text-[13px] font-semibold uppercase tracking-[0.1em] text-[#1B7C63]">
-                  ← HOW IT WORKS (STEP BY STEP)
+                  ← HOW THE SYSTEM WORKS
                 </p>
                 <h2 className="font-display-h2 mt-3 text-[34px] sm:text-[46px] text-[#0B2E2A]">
-                  From raw plot file to settled bank rupee.
+                  From project setup to complete society control.
                 </h2>
               </div>
               <div className="lg:col-span-7">
                 <p className="text-[17px] text-[#4A5653] max-w-2xl leading-[1.6]">
-                  No fixed rigid payment templates needed. Add each monthly installment or extra charge as agreed with the buyer, print its consumer voucher, and let the bank confirm.
+                  Define your projects, blocks, and plots once—then manage customer bookings, monthly installments, extra charges, refunds, staff, expenses, reports, and the Customer Portal from one place.
                 </p>
               </div>
             </div>
@@ -600,45 +617,40 @@ export default function HomePage() {
         <ModulesInteractiveIndex onBookDemo={openDemo} />
 
         {/* ============================================================
-            SOCIAL PROOF — Built with Operational Officers & Society Feedback
+            TARGET AUDIENCE — Built for Housing Societies & Plot Developers
            ============================================================ */}
         <section className="py-20 sm:py-24 bg-[#F5F4EE] border-t border-[#DAD8CC]">
           <div className="mx-auto max-w-[1360px] px-4 sm:px-6 lg:px-8">
             <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
               <div>
                 <p className="text-[13px] font-semibold uppercase tracking-[0.1em] text-[#1B7C63]">
-                  ← TRUSTED ON THE GROUND
+                  ← WHO PLOTLY IS BUILT FOR
                 </p>
                 <h2 className="font-display-h2 mt-3 text-[32px] sm:text-[42px] text-[#0B2E2A]">
-                  Designed with operational officers managing 500+ plots.
+                  Built for housing societies and plot developers.
                 </h2>
               </div>
               <p className="text-[15px] text-[#4A5653] max-w-md">
-                Built around real society office workflows—consumer numbers, bank slip reconciliation, dealer CNIC tracking, and buyer phone logins.
+                Nothing is fixed to a single society—projects, blocks, plots, charge types, and expense types are configured by each organization.
               </p>
             </div>
 
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-              {TESTIMONIALS.map((item) => (
+              {TARGET_AUDIENCES.map((item) => (
                 <article
-                  key={item.author}
+                  key={item.title}
                   className="rounded-[28px] border border-[#DAD8CC] bg-[#FFFFFF] p-7 sm:p-8 flex flex-col justify-between gap-6"
                 >
                   <div>
                     <span className="inline-flex items-center rounded-full bg-[#E3F3EE] px-3 py-1 text-[12px] font-semibold text-[#135047]">
-                      {item.metric}
+                      {item.scope}
                     </span>
-                    <blockquote className="mt-5 text-[18px] sm:text-[20px] text-[#0B2E2A] leading-[1.55] font-medium">
-                      “{item.quote}”
-                    </blockquote>
-                  </div>
-                  <div className="border-t border-[#DAD8CC] pt-4 flex flex-wrap items-center justify-between gap-2">
-                    <div>
-                      <div className="text-[15px] font-semibold text-[#0B2E2A]">{item.author}</div>
-                      <div className="text-[13px] text-[#4A5653]">
-                        {item.role} · {item.society}
-                      </div>
-                    </div>
+                    <h3 className="font-display-h3 mt-5 text-[22px] sm:text-[24px] text-[#0B2E2A]">
+                      {item.title}
+                    </h3>
+                    <p className="mt-2.5 text-[16px] text-[#4A5653] leading-[1.6]">
+                      {item.summary}
+                    </p>
                   </div>
                 </article>
               ))}
@@ -654,14 +666,14 @@ export default function HomePage() {
             <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-12">
               <div>
                 <p className="text-[13px] font-semibold uppercase tracking-[0.1em] text-[#F2A93B]">
-                  ← TRANSPARENT PRICING
+                  ← MODULAR PRICING
                 </p>
                 <h2 className="font-display-h2 mt-3 text-[34px] sm:text-[44px] text-[#F5F4EE]">
-                  Plans start from PKR 8,000/month for up to 150 plots.
+                  Pricing based on the modules your society activates.
                 </h2>
               </div>
               <p className="text-[16px] text-[#F5F4EE]/75 max-w-md">
-                Every plan includes isolated society data, consumer vouchers, and the buyer Customer Portal. No hidden per-user fees.
+                Start with core plot &amp; voucher management and enable Bank Collection, Refunds, Commissions, Payroll, Petty Cash, Loans, or Investments as you grow.
               </p>
             </div>
 
@@ -713,7 +725,7 @@ export default function HomePage() {
                         : "bg-white/10 hover:bg-white/20 text-[#F5F4EE] border border-white/20"
                     }`}
                   >
-                    <span>{plan.price === "Custom" ? "Request pricing" : "Book a 10-min walkthrough"}</span>
+                    <span>Request module quote</span>
                     <ArrowRight className="h-4 w-4" />
                   </button>
                 </article>
@@ -843,7 +855,7 @@ export default function HomePage() {
                         30-Second Walkthrough Request
                       </span>
                       <span className="text-[12px] text-[#F5F4EE]/70 tabular-nums">
-                        From PKR 8,000/mo
+                        Module-based pricing
                       </span>
                     </div>
                     <input
@@ -895,8 +907,8 @@ export default function HomePage() {
             </div>
           </div>
 
-          <div className="mt-8 flex flex-wrap items-center justify-between gap-4 text-[13px] text-[#F5F4EE]/65">
-            <div className="flex flex-wrap items-center gap-6">
+          <div className="mt-8 flex flex-col items-center gap-5 text-[13px] text-[#F5F4EE]/65 text-center">
+            <div className="flex flex-wrap items-center justify-center gap-6">
               <a href="#workflow" className="hover:text-[#F5F4EE] transition-colors">
                 How It Works
               </a>

@@ -119,12 +119,12 @@ export function ModulesInteractiveIndex({ onBookDemo }: { onBookDemo: () => void
               ← COMPLETE SOCIETY PLATFORM
             </p>
             <h2 className="font-display-h2 mt-3 text-[34px] sm:text-[46px] text-[#0B2E2A]">
-              Eight modules. Zero loose sheets.
+              Twelve modules. One centralized platform.
             </h2>
           </div>
           <div className="lg:col-span-7 flex flex-col sm:flex-row sm:items-end justify-between gap-6">
             <p className="max-w-xl text-[17px] text-[#4A5653] leading-[1.6]">
-              Commission, employee payroll, petty cash with receipt photos, loans, and land purchases sit alongside plot collections in one cash flow ledger.
+              Manage plots, customers, bookings, installments, refunds, dealer commissions, employee salaries, petty cash, loans, land investments, reports, and the Customer Portal in one place.
             </p>
             <button
               type="button"
@@ -199,11 +199,11 @@ export function ModulesInteractiveIndex({ onBookDemo }: { onBookDemo: () => void
                 14 MANAGEMENT & AUDIT REPORTS
               </p>
               <h3 className="font-display-h2 mt-2 text-[28px] sm:text-[34px] text-[#0B2E2A]">
-                Print exact PDFs in one click.
+                Screen reports and printable PDFs in one click.
               </h3>
             </div>
             <p className="text-[15px] text-[#4A5653] max-w-md">
-              Customer statements, inventory by plot size, bank transactions, refunds, and business-wide cash flow.
+              Generate customer statements, booking reports, plot inventory reports, collection reports, refund reports, commission reports, and cash flow reports.
             </p>
           </div>
 

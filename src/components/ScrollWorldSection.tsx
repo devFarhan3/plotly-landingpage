@@ -9,10 +9,10 @@ import { ArrowDownRight, Compass, Layers } from "lucide-react";
 gsap.registerPlugin(ScrollTrigger);
 
 const CALLOUTS = [
-  { label: "Zero Double Bookings", x: "16%", y: "24%" },
-  { label: "Unique Consumer No.", x: "66%", y: "20%" },
-  { label: "Bank-Confirmed Paid", x: "20%", y: "66%" },
-  { label: "Phone Buyer Portal", x: "68%", y: "64%" },
+  { label: "Plot & Project Setup", x: "16%", y: "24%" },
+  { label: "Bookings & Installments", x: "66%", y: "20%" },
+  { label: "Staff, Expenses & Loans", x: "20%", y: "66%" },
+  { label: "Reports & Buyer Portal", x: "68%", y: "64%" },
 ];
 
 export function ScrollWorldSection() {
@@ -162,7 +162,7 @@ export function ScrollWorldSection() {
               ← SCROLL WORLD ARCHITECTURE
             </p>
             <h2 className="font-display-h2 mt-3 text-[32px] sm:text-[44px] text-[#0B2E2A]">
-              One continuous record from plot map to bank confirmation.
+              One centralized platform for every housing society operation.
             </h2>
           </div>
           <div className="grid gap-8 md:grid-cols-2">
