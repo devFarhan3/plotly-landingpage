@@ -1,17 +1,32 @@
+"use client";
+
 import React from "react";
-import { FAQS, WORKFLOW_STEPS } from "@/data/plotlyData";
+import { useLocale, useTranslations } from "next-intl";
+import { ACTIVE_SOCIAL_LINKS } from "@/lib/social";
 
 const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || "https://plotly.pk";
 
 export function JsonLd() {
+  const locale = useLocale();
+  const tMeta = useTranslations("Metadata");
+  const tFaq = useTranslations("Faq");
+  const tWorkflow = useTranslations("Workflow");
+
+  const faqItems = tFaq.raw("items") as Array<{ question: string; answer: string }>;
+  const workflowSteps = tWorkflow.raw("steps") as Array<{
+    step: string;
+    title: string;
+    description: string;
+  }>;
+
   const organizationSchema = {
     "@context": "https://schema.org",
     "@type": "Organization",
     name: "Plotly",
-    url: SITE_URL,
+    url: `${SITE_URL}/${locale}`,
     logo: `${SITE_URL}/icon.svg`,
-    description:
-      "Plot and housing society management software for Pakistan. Track plots, bookings, installments, bank-confirmed vouchers, refunds, dealer commissions, and cash flow.",
+    sameAs: ACTIVE_SOCIAL_LINKS.map((s) => s.url),
+    description: tMeta("description"),
     areaServed: {
       "@type": "Country",
       name: "Pakistan",
@@ -29,25 +44,14 @@ export function JsonLd() {
     "@context": "https://schema.org",
     "@type": "SoftwareApplication",
     name: "Plotly",
+    inLanguage: locale,
     applicationCategory: "BusinessApplication",
     operatingSystem: "Web",
-    url: SITE_URL,
-    description:
-      "Complete Housing Society & Plot Management Software. Manage plots, customers, bookings, installments, refunds, dealer commissions, employees, expenses, loans, investments, reports, and customer portal from one centralized platform.",
-    featureList: [
-      "Plot & Project Management across multiple housing schemes and blocks",
-      "Customer Management with automatic phone-login Customer Portal",
-      "Booking & Installment Management with vouchers and optional bank payment collection",
-      "Refund & Cancellation Management with plot release and installment payouts",
-      "CNIC-unique Dealer Commission Management and Employee Salary Management",
-      "Expenses & Petty Cash with receipt images, Loan Management, and Investment Management",
-      "14 Management & Audit Reports (screen reports and printable PDFs)",
-      "User Roles & Permissions with isolated society data",
-    ],
+    url: `${SITE_URL}/${locale}`,
+    description: tMeta("description"),
     offers: {
       "@type": "Offer",
       priceCurrency: "PKR",
-      description: "Module-based pricing tailored to the active modules and schemes of each housing society.",
       availability: "https://schema.org/InStock",
     },
   };
@@ -55,7 +59,8 @@ export function JsonLd() {
   const faqSchema = {
     "@context": "https://schema.org",
     "@type": "FAQPage",
-    mainEntity: FAQS.map((item) => ({
+    inLanguage: locale,
+    mainEntity: faqItems.map((item) => ({
       "@type": "Question",
       name: item.question,
       acceptedAnswer: {
@@ -68,10 +73,10 @@ export function JsonLd() {
   const howToSchema = {
     "@context": "https://schema.org",
     "@type": "HowTo",
-    name: "How a plot sale and bank confirmation runs in Plotly",
-    description:
-      "Step-by-step workflow from defining housing scheme blocks and booking a plot to bank voucher confirmation and customer portal statements.",
-    step: WORKFLOW_STEPS.map((step, index) => ({
+    inLanguage: locale,
+    name: tWorkflow("title"),
+    description: tWorkflow("subtitle"),
+    step: workflowSteps.map((step, index) => ({
       "@type": "HowToStep",
       position: index + 1,
       name: step.title,
@@ -83,8 +88,9 @@ export function JsonLd() {
     "@context": "https://schema.org",
     "@type": "WebSite",
     name: "Plotly",
-    url: SITE_URL,
-    description: "Every plot. Every rupee. Accounted for.",
+    inLanguage: locale,
+    url: `${SITE_URL}/${locale}`,
+    description: tMeta("ogTitle"),
   };
 
   return (

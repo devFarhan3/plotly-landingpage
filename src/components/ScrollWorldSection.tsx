@@ -3,19 +3,45 @@
 import React, { useEffect, useRef, useState } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
-import { SCROLL_WORLD_CHAPTERS } from "@/data/plotlyData";
+import { useLocale, useTranslations } from "next-intl";
 import { ArrowDownRight, Compass, Layers } from "lucide-react";
 
 gsap.registerPlugin(ScrollTrigger);
 
-const CALLOUTS = [
-  { label: "Plot & Project Setup", x: "16%", y: "24%" },
-  { label: "Bookings & Installments", x: "66%", y: "20%" },
-  { label: "Staff, Expenses & Loans", x: "20%", y: "66%" },
-  { label: "Reports & Buyer Portal", x: "68%", y: "64%" },
+const CHAPTER_MEDIA = [
+  { image: "/images/scene-hero.jpg", accent: "#4F3FE0" },
+  { image: "/images/scene-booking.jpg", accent: "#FF7A1A" },
+  { image: "/images/scene-bank.jpg", accent: "#4F3FE0" },
+  { image: "/images/scene-portal.jpg", accent: "#FF7A1A" },
 ];
 
+const CALLOUT_POS = [
+  { x: "16%", y: "24%" },
+  { x: "66%", y: "20%" },
+  { x: "20%", y: "66%" },
+  { x: "68%", y: "64%" },
+];
+
+interface ChapterCopy {
+  id: string;
+  step: string;
+  label: string;
+  eyebrow: string;
+  title: string;
+  body: string;
+  tags: string[];
+  metricLabel: string;
+  metricValue: string;
+  statusLabel: string;
+  statusDetail: string;
+}
+
 export function ScrollWorldSection() {
+  const locale = useLocale();
+  const t = useTranslations("ScrollWorld");
+  const chapters = t.raw("chapters") as ChapterCopy[];
+  const calloutLabels = t.raw("callouts") as string[];
+
   const containerRef = useRef<HTMLDivElement>(null);
   const stageRef = useRef<HTMLDivElement>(null);
   const [activeIndex, setActiveIndex] = useState(0);
@@ -72,7 +98,6 @@ export function ScrollWorldSection() {
         },
       });
 
-      // Architectural callout pins settle gently on entry
       if (calloutDots.length) {
         tl.fromTo(
           calloutDots,
@@ -133,10 +158,12 @@ export function ScrollWorldSection() {
             );
         }
       });
+
+      ScrollTrigger.refresh();
     }, containerRef);
 
     return () => ctx.revert();
-  }, []);
+  }, [locale]);
 
   const jumpToChapter = (idx: number) => {
     const container = containerRef.current;
@@ -144,7 +171,7 @@ export function ScrollWorldSection() {
     const rect = container.getBoundingClientRect();
     const absTop = rect.top + window.scrollY;
     const scrollable = container.offsetHeight - window.innerHeight;
-    const targetY = absTop + (scrollable * idx) / Math.max(1, SCROLL_WORLD_CHAPTERS.length - 1);
+    const targetY = absTop + (scrollable * idx) / Math.max(1, chapters.length - 1);
 
     if (window.__plotlyLenis) {
       window.__plotlyLenis.scrollTo(targetY, { duration: 1.1 });
@@ -155,29 +182,33 @@ export function ScrollWorldSection() {
 
   if (reducedMotion) {
     return (
-      <section id="scroll-world" className="py-20 bg-[#F5F4EE] border-y border-[#DAD8CC]">
+      <section id="scroll-world" className="py-20 bg-bg border-y border-line">
         <div className="mx-auto max-w-[1360px] px-4 sm:px-6 lg:px-8">
           <div className="mb-12">
-            <p className="text-[13px] font-semibold uppercase tracking-[0.1em] text-[#1B7C63]">
-              ← SCROLL WORLD ARCHITECTURE
+            <p className="text-[13px] font-semibold uppercase tracking-[0.1em] text-brand-500">
+              {t("eyebrowFallback")}
             </p>
-            <h2 className="font-display-h2 mt-3 text-[32px] sm:text-[44px] text-[#0B2E2A]">
-              One centralized platform for every housing society operation.
+            <h2 className="font-display-h2 mt-3 text-[32px] sm:text-[44px] text-brand-900">
+              {t("titleFallback")}
             </h2>
           </div>
           <div className="grid gap-8 md:grid-cols-2">
-            {SCROLL_WORLD_CHAPTERS.map((ch) => (
+            {chapters.map((ch, idx) => (
               <article
                 key={ch.id}
-                className="rounded-3xl border border-[#DAD8CC] bg-white overflow-hidden"
+                className="rounded-3xl border border-line bg-white overflow-hidden"
               >
-                <img src={ch.image} alt={ch.title} className="w-full aspect-video object-cover" />
+                <img
+                  src={CHAPTER_MEDIA[idx]?.image || "/images/scene-hero.jpg"}
+                  alt={ch.title}
+                  className="w-full aspect-video object-cover"
+                />
                 <div className="p-6">
-                  <span className="text-[12px] font-semibold uppercase tracking-[0.08em] text-[#1B7C63]">
-                    {ch.step} · {ch.eyebrow}
+                  <span className="text-[12px] font-semibold uppercase tracking-[0.08em] text-brand-500">
+                    <bdi dir="ltr">{ch.step}</bdi> · {ch.eyebrow}
                   </span>
-                  <h3 className="font-display-h3 mt-2 text-[24px] text-[#0B2E2A]">{ch.title}</h3>
-                  <p className="mt-2 text-[16px] text-[#4A5653] leading-relaxed">{ch.body}</p>
+                  <h3 className="font-display-h3 mt-2 text-[24px] text-brand-900">{ch.title}</h3>
+                  <p className="mt-2 text-[16px] text-muted leading-relaxed">{ch.body}</p>
                 </div>
               </article>
             ))}
@@ -187,15 +218,16 @@ export function ScrollWorldSection() {
     );
   }
 
-  const activeChapter = SCROLL_WORLD_CHAPTERS[activeIndex] ?? SCROLL_WORLD_CHAPTERS[0];
+  const activeChapter = chapters[activeIndex] ?? chapters[0];
+  const activeMedia = CHAPTER_MEDIA[activeIndex] ?? CHAPTER_MEDIA[0];
 
   return (
     <section
       id="scroll-world"
       ref={containerRef}
-      aria-label="Plotly Scroll-World Fly-Through"
-      className="relative bg-[#F5F4EE] border-y border-[#DAD8CC]"
-      style={{ height: `${SCROLL_WORLD_CHAPTERS.length * 100}vh` }}
+      aria-label={t("ariaLabel")}
+      className="relative bg-bg border-y border-line"
+      style={{ height: `${chapters.length * 100}vh` }}
     >
       <div
         ref={stageRef}
@@ -206,51 +238,53 @@ export function ScrollWorldSection() {
           className="pointer-events-none absolute inset-0 transition-colors duration-700"
           style={{
             background:
-              activeChapter.accent === "#F2A93B"
-                ? "radial-gradient(circle at 68% 44%, rgba(242,169,59,0.14), transparent 58%)"
-                : "radial-gradient(circle at 68% 44%, rgba(27,124,99,0.12), transparent 58%)",
+              activeMedia.accent === "#FF7A1A"
+                ? "radial-gradient(circle at 68% 44%, rgba(255,122,26,0.14), transparent 58%)"
+                : "radial-gradient(circle at 68% 44%, rgba(79,63,224,0.12), transparent 58%)",
           }}
         />
 
         {/* Top Stage Bar */}
         <div className="relative z-20 mx-auto w-full max-w-[1360px] flex items-center justify-between gap-4">
-          <div className="inline-flex items-center gap-2.5 rounded-full border border-[#DAD8CC] bg-white/92 backdrop-blur-sm px-3.5 py-1.5 text-[12px] font-semibold uppercase tracking-[0.08em] text-[#0B2E2A]">
-            <Compass className="h-3.5 w-3.5 text-[#1B7C63]" />
-            <span>Scroll-World Fly-Through</span>
-            <span className="text-[#DAD8CC]">|</span>
-            <span className="tabular-nums text-[#1B7C63]">
-              Scene {activeChapter.step} / 0{SCROLL_WORLD_CHAPTERS.length}
+          <div className="inline-flex items-center gap-2.5 rounded-full border border-line bg-white/92 backdrop-blur-sm px-3.5 py-1.5 text-[12px] font-semibold uppercase tracking-[0.08em] text-brand-900">
+            <Compass className="h-3.5 w-3.5 text-brand-500" />
+            <span>{t("stageTitle")}</span>
+            <span className="text-line">|</span>
+            <span className="tabular-nums text-brand-500">
+              {t("scene")} <bdi dir="ltr">{activeChapter.step} / 0{chapters.length}</bdi>
             </span>
           </div>
 
-          <div className="hidden sm:flex items-center gap-2 rounded-full border border-[#DAD8CC] bg-white/92 backdrop-blur-sm px-4 py-1.5 text-[12px] font-medium text-[#4A5653]">
-            <Layers className="h-3.5 w-3.5 text-[#135047]" />
-            <span className="tabular-nums">Flight {Math.round(progress * 100)}%</span>
+          <div className="hidden sm:flex items-center gap-2 rounded-full border border-line bg-white/92 backdrop-blur-sm px-4 py-1.5 text-[12px] font-medium text-muted">
+            <Layers className="h-3.5 w-3.5 text-brand-700" />
+            <span className="tabular-nums">
+              {t("flight")} <bdi dir="ltr">{Math.round(progress * 100)}%</bdi>
+            </span>
           </div>
         </div>
 
         {/* Main Split Stage */}
         <div className="relative z-10 mx-auto w-full max-w-[1360px] grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-10 items-center my-auto py-2">
-          {/* Left Copy Column */}
+          {/* Start Copy Column */}
           <div className="lg:col-span-5 relative min-h-[250px] sm:min-h-[290px] flex items-center">
-            {SCROLL_WORLD_CHAPTERS.map((ch, idx) => (
+            {chapters.map((ch, idx) => (
               <div
                 key={ch.id}
                 className="sw-copy-panel absolute inset-0 flex flex-col justify-center"
                 aria-hidden={activeIndex !== idx}
               >
-                <div className="inline-flex items-center gap-2 text-[12px] sm:text-[13px] font-semibold uppercase tracking-[0.1em] text-[#1B7C63]">
-                  <span className="inline-block h-2 w-2 rounded-full bg-[#F2A93B]" />
+                <div className="inline-flex items-center gap-2 text-[12px] sm:text-[13px] font-semibold uppercase tracking-[0.1em] text-brand-500">
+                  <span className="inline-block h-2 w-2 rounded-full bg-accent" />
                   <span>
-                    {ch.step} · {ch.eyebrow}
+                    <bdi dir="ltr">{ch.step}</bdi> · {ch.eyebrow}
                   </span>
                 </div>
 
-                <h2 className="font-display-h2 mt-3 text-[28px] sm:text-[38px] xl:text-[44px] text-[#0B2E2A]">
+                <h2 className="font-display-h2 mt-3 text-[28px] sm:text-[38px] xl:text-[44px] text-brand-900">
                   {ch.title}
                 </h2>
 
-                <p className="mt-3.5 text-[15px] sm:text-[17px] text-[#4A5653] leading-[1.6]">
+                <p className="mt-3.5 text-[15px] sm:text-[17px] text-muted leading-[1.6]">
                   {ch.body}
                 </p>
 
@@ -258,7 +292,7 @@ export function ScrollWorldSection() {
                   {ch.tags.map((tag) => (
                     <span
                       key={tag}
-                      className="rounded-full border border-[#DAD8CC] bg-white px-3 py-1 text-[12px] font-medium text-[#0F1C1A]"
+                      className="rounded-full border border-line bg-white px-3 py-1 text-[12px] font-medium text-text"
                     >
                       {tag}
                     </span>
@@ -268,54 +302,55 @@ export function ScrollWorldSection() {
             ))}
           </div>
 
-          {/* Right Scrubbed Diorama Frame + Precision-Drop Callout Markers */}
+          {/* End Scrubbed Diorama Frame + Callout Markers */}
           <div className="lg:col-span-7 relative flex items-center gap-4">
-            <div className="relative aspect-[16/10] sm:aspect-[16/9] w-full rounded-[28px] border border-[#DAD8CC] bg-[#FFFFFF] p-2 sm:p-3 shadow-[0_24px_70px_rgba(11,46,42,0.12)]">
-              <div className="relative h-full w-full overflow-hidden rounded-[20px] bg-[#0B2E2A]">
-                {SCROLL_WORLD_CHAPTERS.map((ch) => (
+            <div className="relative aspect-[16/10] sm:aspect-[16/9] w-full rounded-[28px] border border-line bg-white p-2 sm:p-3 shadow-[0_24px_70px_rgba(27,21,83,0.12)]">
+              <div className="relative h-full w-full overflow-hidden rounded-[20px] bg-brand-900">
+                {chapters.map((ch, idx) => (
                   <div key={ch.id} className="sw-scene-layer absolute inset-0 will-change-transform">
                     <img
-                      src={ch.image}
+                      src={CHAPTER_MEDIA[idx]?.image || "/images/scene-hero.jpg"}
                       alt={ch.title}
                       className="h-full w-full object-cover will-change-transform"
                     />
-                    <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#0B2E2A]/70 via-transparent to-transparent" />
+                    <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-brand-900/70 via-transparent to-transparent" />
                   </div>
                 ))}
 
-                {/* Architectural Callout Pins (Precision-Drop style) */}
-                {CALLOUTS.map((pin, idx) => {
+                {/* Architectural Callout Pins */}
+                {CALLOUT_POS.map((pin, idx) => {
                   const highlighted = idx === activeIndex;
+                  const label = calloutLabels[idx] ?? "";
                   return (
                     <div
-                      key={pin.label}
+                      key={label}
                       className="sw-callout-dot hidden md:flex items-center gap-2 absolute pointer-events-none transition-all duration-300"
                       style={{ left: pin.x, top: pin.y }}
                     >
                       <span
                         className={`h-3.5 w-3.5 rounded-[4px] border transition-all duration-300 ${
                           highlighted
-                            ? "bg-[#F2A93B] border-white scale-110 shadow-[0_0_0_4px_rgba(242,169,59,0.28)]"
-                            : "bg-[#0B2E2A]/65 border-white/50 backdrop-blur-sm"
+                            ? "bg-accent border-white scale-110 shadow-[0_0_0_4px_rgba(255,122,26,0.28)]"
+                            : "bg-brand-900/65 border-white/50 backdrop-blur-sm"
                         }`}
                       />
                       <span
                         className={`rounded-md px-2.5 py-1 text-[11px] font-semibold tracking-[0.03em] backdrop-blur-md border transition-all duration-300 ${
                           highlighted
-                            ? "bg-[#0B2E2A]/92 text-[#F5F4EE] border-[#F2A93B]/60"
-                            : "bg-white/75 text-[#0F1C1A] border-[#DAD8CC]/80 opacity-75"
+                            ? "bg-brand-900/92 text-bg border-brand-300/60"
+                            : "bg-white/80 text-text border-line/80 opacity-80"
                         }`}
                       >
-                        {pin.label}
+                        {label}
                       </span>
                     </div>
                   );
                 })}
 
                 {/* Bottom Telemetry + Status Chip */}
-                <div className="absolute bottom-3 left-3 right-3 sm:bottom-5 sm:left-5 sm:right-5 flex flex-wrap items-end justify-between gap-3 pointer-events-none">
-                  <div className="rounded-2xl border border-white/20 bg-[#0B2E2A]/88 backdrop-blur-md px-4 py-3 text-[#F5F4EE] shadow-lg">
-                    <div className="text-[11px] font-semibold uppercase tracking-[0.09em] text-[#F5F4EE]/70">
+                <div className="absolute bottom-3 inset-x-3 sm:bottom-5 sm:inset-x-5 flex flex-wrap items-end justify-between gap-3 pointer-events-none">
+                  <div className="rounded-2xl border border-bg/20 bg-brand-900/88 backdrop-blur-md px-4 py-3 text-bg shadow-lg">
+                    <div className="text-[11px] font-semibold uppercase tracking-[0.09em] text-on-dark-muted">
                       {activeChapter.metricLabel}
                     </div>
                     <div className="mt-0.5 text-[18px] sm:text-[22px] font-semibold tabular-nums">
@@ -323,53 +358,53 @@ export function ScrollWorldSection() {
                     </div>
                   </div>
 
-                  <div className="rounded-2xl border border-[#DAD8CC] bg-white/95 backdrop-blur-md px-4 py-2.5 shadow-lg flex items-center gap-3">
+                  <div className="rounded-2xl border border-line bg-white/95 backdrop-blur-md px-4 py-2.5 shadow-lg flex items-center gap-3">
                     <span
                       className={`inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-[12px] font-semibold ${
-                        activeChapter.statusChip.label === "Paid"
-                          ? "bg-[#E3F3EE] text-[#135047]"
-                          : activeChapter.statusChip.label === "Awaiting"
-                          ? "bg-[#FDF1DC] text-[#8C5B0D]"
-                          : "bg-[#0B2E2A] text-[#F2A93B]"
+                        activeChapter.id === "operations" || activeChapter.id === "portal"
+                          ? "bg-paid-bg text-paid-fg"
+                          : activeChapter.id === "booking"
+                          ? "bg-awaiting-bg text-awaiting-fg"
+                          : "bg-brand-900 text-bg"
                       }`}
                     >
                       <span
                         className={`h-1.5 w-1.5 rounded-full ${
-                          activeChapter.statusChip.label === "Paid"
-                            ? "bg-[#1B7C63]"
-                            : "bg-[#F2A93B]"
+                          activeChapter.id === "operations" || activeChapter.id === "portal"
+                            ? "bg-brand-500"
+                            : "bg-accent"
                         }`}
                       />
-                      {activeChapter.statusChip.label}
+                      {activeChapter.statusLabel}
                     </span>
-                    <span className="text-[13px] font-medium text-[#0F1C1A] tabular-nums">
-                      {activeChapter.statusChip.detail}
+                    <span className="text-[13px] font-medium text-text tabular-nums">
+                      {activeChapter.statusDetail}
                     </span>
                   </div>
                 </div>
               </div>
             </div>
 
-            {/* Vertical Diamond Progress Rail (Precision-Drop .story__mark) */}
+            {/* Vertical Diamond Progress Rail */}
             <div className="hidden xl:flex flex-col items-center justify-between h-64 py-2">
-              <div className="relative h-full w-[2px] bg-[#DAD8CC] rounded-full">
+              <div className="relative h-full w-[2px] bg-line rounded-full">
                 <div
-                  className="absolute top-0 left-0 w-full bg-[#F2A93B] rounded-full transition-all duration-150"
+                  className="absolute top-0 start-0 w-full bg-accent rounded-full transition-all duration-150"
                   style={{ height: `${Math.round(progress * 100)}%` }}
                 />
-                {SCROLL_WORLD_CHAPTERS.map((ch, idx) => {
-                  const pct = (idx / Math.max(1, SCROLL_WORLD_CHAPTERS.length - 1)) * 100;
+                {chapters.map((ch, idx) => {
+                  const pct = (idx / Math.max(1, chapters.length - 1)) * 100;
                   const reached = idx <= activeIndex;
                   return (
                     <button
                       key={ch.id}
                       type="button"
                       onClick={() => jumpToChapter(idx)}
-                      aria-label={`Jump to ${ch.label}`}
+                      aria-label={ch.label}
                       className={`absolute left-1/2 -translate-x-1/2 -translate-y-1/2 h-3 w-3 rotate-45 border transition-all cursor-pointer ${
                         reached
-                          ? "bg-[#F2A93B] border-[#0B2E2A] scale-110"
-                          : "bg-[#F5F4EE] border-[#DAD8CC]"
+                          ? "bg-accent border-brand-900 scale-110"
+                          : "bg-bg border-line"
                       }`}
                       style={{ top: `${pct}%` }}
                     />
@@ -382,9 +417,9 @@ export function ScrollWorldSection() {
 
         {/* Bottom Route Rail */}
         <div className="relative z-20 mx-auto w-full max-w-[1360px]">
-          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 rounded-2xl border border-[#DAD8CC] bg-white/92 backdrop-blur-md p-2.5 sm:px-4">
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 rounded-2xl border border-line bg-white/92 backdrop-blur-md p-2.5 sm:px-4">
             <div className="flex items-center gap-1.5 overflow-x-auto no-scrollbar">
-              {SCROLL_WORLD_CHAPTERS.map((ch, idx) => {
+              {chapters.map((ch, idx) => {
                 const isActive = idx === activeIndex;
                 return (
                   <button
@@ -393,16 +428,16 @@ export function ScrollWorldSection() {
                     onClick={() => jumpToChapter(idx)}
                     className={`shrink-0 inline-flex items-center gap-2 rounded-xl px-3.5 py-2 text-[13px] font-medium transition-all cursor-pointer ${
                       isActive
-                        ? "bg-[#0B2E2A] text-[#F5F4EE]"
-                        : "text-[#4A5653] hover:bg-[#F5F4EE] hover:text-[#0B2E2A]"
+                        ? "bg-brand-900 text-bg"
+                        : "text-muted hover:bg-bg hover:text-brand-900"
                     }`}
                   >
                     <span
                       className={`tabular-nums text-[11px] font-semibold ${
-                        isActive ? "text-[#F2A93B]" : "text-[#1B7C63]"
+                        isActive ? "text-brand-300" : "text-brand-500"
                       }`}
                     >
-                      {ch.step}
+                      <bdi dir="ltr">{ch.step}</bdi>
                     </span>
                     <span>{ch.label}</span>
                   </button>
@@ -410,15 +445,15 @@ export function ScrollWorldSection() {
               })}
             </div>
 
-            <div className="hidden md:flex items-center gap-3 text-[12px] font-medium text-[#5B6663]">
-              <div className="w-28 h-1.5 rounded-full bg-[#ECEAE2] overflow-hidden">
+            <div className="hidden md:flex items-center gap-3 text-[12px] font-medium text-muted">
+              <div className="w-28 h-1.5 rounded-full bg-returned-bg overflow-hidden">
                 <div
-                  className="h-full bg-[#1B7C63] transition-all duration-150"
+                  className="h-full bg-brand-500 transition-all duration-150"
                   style={{ width: `${Math.max(8, Math.round(progress * 100))}%` }}
                 />
               </div>
               <span className="inline-flex items-center gap-1">
-                Keep scrolling <ArrowDownRight className="h-3.5 w-3.5 text-[#1B7C63]" />
+                {t("keepScrolling")} <ArrowDownRight className="h-3.5 w-3.5 text-brand-500 rtl:-scale-x-100" />
               </span>
             </div>
           </div>

@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useState } from "react";
+import { useTranslations } from "next-intl";
 import { KeyPStamp } from "./PlotlyLogo";
 import {
   Building2,
@@ -16,40 +17,66 @@ import {
 
 type TabMode = "overview" | "bookings" | "operations" | "portal";
 
+interface OverviewRow {
+  project: string;
+  block: string;
+  sizes: string;
+  booked: string;
+  available: string;
+}
+
+interface BookingRow {
+  entry: string;
+  voucher: string;
+  date: string;
+  amount: string;
+  status: "Paid" | "Awaiting";
+}
+
+interface PortalReportItem {
+  name: string;
+  tag: string;
+}
+
 export function InteractiveLedgerPreview() {
+  const t = useTranslations("Ledger.preview");
   const [tab, setTab] = useState<TabMode>("overview");
 
+  const overviewRows = t.raw("overview.rows") as OverviewRow[];
+  const bookingRows = t.raw("bookings.rows") as BookingRow[];
+  const reportItems = t.raw("portal.reportItems") as PortalReportItem[];
+
   return (
-    <div className="rounded-[28px] border border-white/15 bg-[#135047]/45 backdrop-blur-md p-4 sm:p-6 shadow-2xl">
+    <div className="rounded-[28px] border border-bg/15 bg-brand-700/35 backdrop-blur-md p-4 sm:p-6 shadow-2xl">
       {/* Top Workspace Bar */}
-      <div className="flex flex-wrap items-center justify-between gap-2 rounded-2xl bg-[#0B2E2A]/90 border border-white/10 px-4 py-2.5 mb-4 text-[11px] font-medium uppercase tracking-[0.08em] text-[#F5F4EE]/80">
+      <div className="flex flex-wrap items-center justify-between gap-2 rounded-2xl bg-brand-900/90 border border-bg/10 px-4 py-2.5 mb-4 text-[11px] font-medium uppercase tracking-[0.08em] text-on-dark-muted">
         <div className="flex items-center gap-2">
-          <span className="h-2 w-2 rounded-full bg-[#1B7C63]" />
-          <span>PLOTLY SOCIETY WORKSPACE · CENTRAL ADMIN</span>
+          <span className="h-2 w-2 rounded-full bg-brand-500" />
+          <span>{t("workspaceTitle")}</span>
         </div>
-        <div className="flex items-center gap-4 text-[#F5F4EE]/65">
-          <span>MULTI-PROJECT ISOLATION</span>
-          <span className="text-[#F2A93B] font-semibold">ROLE-BASED ACCESS</span>
+        <div className="flex items-center gap-4 text-on-dark-muted">
+          <span>{t("multiProject")}</span>
+          <span className="text-brand-300 font-semibold">{t("roleBased")}</span>
         </div>
       </div>
 
       {/* Top Switcher */}
-      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-white/15 pb-4">
+      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-bg/15 pb-4">
         <div>
-          <p className="text-[12px] font-semibold uppercase tracking-[0.09em] text-[#F2A93B]">
-            INTERACTIVE SOFTWARE PREVIEW
+          <p className="text-[12px] font-semibold uppercase tracking-[0.09em] text-brand-300">
+            {t("eyebrow")}
           </p>
-          <p className="mt-0.5 text-[14px] text-[#F5F4EE]/80">
-            Explore projects, bookings, installments, refunds, staff, expenses, reports &amp; buyer portal
+          <p className="mt-0.5 text-[14px] text-on-dark-muted">
+            {t("subtitle")}
           </p>
         </div>
 
-        <div className="inline-flex flex-wrap rounded-full bg-[#0B2E2A] p-1 border border-white/15 gap-0.5">
+        <div className="inline-flex flex-wrap rounded-full bg-brand-900 p-1 border border-bg/15 gap-0.5">
           {[
-            { id: "overview", label: "Overview & Projects" },
-            { id: "bookings", label: "Bookings & Installments" },
-            { id: "operations", label: "Refunds, Staff & Expenses" },
-            { id: "portal", label: "Reports & Portal" },
+            { id: "overview", label: t("tabs.overview") },
+            { id: "bookings", label: t("tabs.bookings") },
+            { id: "operations", label: t("tabs.operations") },
+            { id: "portal", label: t("tabs.portal") },
           ].map((item) => (
             <button
               key={item.id}
@@ -57,8 +84,8 @@ export function InteractiveLedgerPreview() {
               onClick={() => setTab(item.id as TabMode)}
               className={`rounded-full px-3.5 py-1.5 text-[12px] sm:text-[13px] font-medium transition-colors cursor-pointer ${
                 tab === item.id
-                  ? "bg-[#F2A93B] text-[#0B2E2A] font-semibold"
-                  : "text-[#F5F4EE]/75 hover:text-white"
+                  ? "bg-accent text-brand-900 font-semibold"
+                  : "text-on-dark-muted hover:text-bg"
               }`}
             >
               {item.label}
@@ -67,75 +94,75 @@ export function InteractiveLedgerPreview() {
         </div>
       </div>
 
-      {/* TAB 1: SOCIETY OVERVIEW, PROJECTS, BLOCKS & PLOT INVENTORY */}
+      {/* TAB 1: OVERVIEW */}
       {tab === "overview" && (
         <div className="mt-5 space-y-4">
           <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 tabular-nums">
-            <div className="rounded-2xl bg-[#0B2E2A]/85 border border-white/10 p-4">
-              <div className="text-[12px] text-[#F5F4EE]/65">Total Projects</div>
-              <div className="mt-1 text-[22px] font-semibold text-[#F5F4EE]">2 Schemes</div>
-              <div className="mt-1 text-[11px] text-[#1B7C63] font-medium">Homes &amp; City</div>
+            <div className="rounded-2xl bg-brand-900/85 border border-bg/10 p-4">
+              <div className="text-[12px] text-on-dark-muted">{t("overview.kpi1Label")}</div>
+              <div className="mt-1 text-[22px] font-semibold text-bg">{t("overview.kpi1Value")}</div>
+              <div className="mt-1 text-[11px] text-brand-300 font-medium">{t("overview.kpi1Sub")}</div>
             </div>
-            <div className="rounded-2xl bg-[#0B2E2A]/85 border border-white/10 p-4">
-              <div className="text-[12px] text-[#F5F4EE]/65">Total Plots</div>
-              <div className="mt-1 text-[22px] font-semibold text-[#F5F4EE]">1,240</div>
-              <div className="mt-1 text-[11px] text-[#F5F4EE]/60">892 Booked · 348 Available</div>
+            <div className="rounded-2xl bg-brand-900/85 border border-bg/10 p-4">
+              <div className="text-[12px] text-on-dark-muted">{t("overview.kpi2Label")}</div>
+              <div className="mt-1 text-[22px] font-semibold text-bg">
+                <bdi dir="ltr">{t("overview.kpi2Value")}</bdi>
+              </div>
+              <div className="mt-1 text-[11px] text-on-dark-muted">{t("overview.kpi2Sub")}</div>
             </div>
-            <div className="rounded-2xl bg-[#0B2E2A]/85 border border-white/10 p-4">
-              <div className="text-[12px] text-[#F5F4EE]/65">Total Customers</div>
-              <div className="mt-1 text-[22px] font-semibold text-[#F5F4EE]">764</div>
-              <div className="mt-1 text-[11px] text-[#F5F4EE]/60">Portal logins active</div>
+            <div className="rounded-2xl bg-brand-900/85 border border-bg/10 p-4">
+              <div className="text-[12px] text-on-dark-muted">{t("overview.kpi3Label")}</div>
+              <div className="mt-1 text-[22px] font-semibold text-bg">
+                <bdi dir="ltr">{t("overview.kpi3Value")}</bdi>
+              </div>
+              <div className="mt-1 text-[11px] text-on-dark-muted">{t("overview.kpi3Sub")}</div>
             </div>
-            <div className="rounded-2xl bg-[#0B2E2A]/85 border border-white/10 p-4">
-              <div className="text-[12px] text-[#F5F4EE]/65">Installment Collections</div>
-              <div className="mt-1 text-[22px] font-semibold text-[#F2A93B]">PKR 48.5M</div>
-              <div className="mt-1 text-[11px] text-[#F5F4EE]/60">PKR 12.4M pending</div>
+            <div className="rounded-2xl bg-brand-900/85 border border-bg/10 p-4">
+              <div className="text-[12px] text-on-dark-muted">{t("overview.kpi4Label")}</div>
+              <div className="mt-1 text-[22px] font-semibold text-brand-300">
+                <bdi dir="ltr">{t("overview.kpi4Value")}</bdi>
+              </div>
+              <div className="mt-1 text-[11px] text-on-dark-muted">
+                <bdi dir="ltr">{t("overview.kpi4Sub")}</bdi>
+              </div>
             </div>
           </div>
 
-          <div className="rounded-2xl bg-[#FFFFFF] text-[#0F1C1A] border border-[#DAD8CC] overflow-hidden">
-            <div className="flex flex-wrap items-center justify-between gap-2 bg-[#F5F4EE] border-b border-[#DAD8CC] px-4 py-3">
-              <div className="flex items-center gap-2 text-[13px] font-semibold text-[#0B2E2A]">
-                <Building2 className="h-4 w-4 text-[#1B7C63]" />
-                <span>Project &amp; Block Inventory Summary</span>
+          <div className="rounded-2xl bg-white text-text border border-line overflow-hidden">
+            <div className="flex flex-wrap items-center justify-between gap-2 bg-bg border-b border-line px-4 py-3">
+              <div className="flex items-center gap-2 text-[13px] font-semibold text-brand-900">
+                <Building2 className="h-4 w-4 text-brand-500" />
+                <span>{t("overview.tableTitle")}</span>
               </div>
-              <span className="text-[11px] font-medium text-[#4A5653]">
-                Unique project, block &amp; plot numbers
+              <span className="text-[11px] font-medium text-muted">
+                {t("overview.tableSub")}
               </span>
             </div>
             <div className="overflow-x-auto">
-              <table className="w-full text-left text-[13px]">
-                <thead className="border-b border-[#DAD8CC] text-[11px] uppercase tracking-[0.07em] text-[#4A5653]">
+              <table className="w-full text-start text-[13px]">
+                <thead className="border-b border-line text-[11px] uppercase tracking-[0.07em] text-muted">
                   <tr>
-                    <th className="px-4 py-3 font-semibold">Project</th>
-                    <th className="px-4 py-3 font-semibold">Block</th>
-                    <th className="px-4 py-3 font-semibold">Plot Sizes</th>
-                    <th className="px-4 py-3 font-semibold text-right">Booked</th>
-                    <th className="px-4 py-3 font-semibold text-right">Available</th>
+                    <th className="px-4 py-3 font-semibold text-start">{t("overview.colProject")}</th>
+                    <th className="px-4 py-3 font-semibold text-start">{t("overview.colBlock")}</th>
+                    <th className="px-4 py-3 font-semibold text-start">{t("overview.colSizes")}</th>
+                    <th className="px-4 py-3 font-semibold text-end">{t("overview.colBooked")}</th>
+                    <th className="px-4 py-3 font-semibold text-end">{t("overview.colAvailable")}</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-[#DAD8CC]/70 tabular-nums">
-                  <tr>
-                    <td className="px-4 py-3 font-medium">Homes Scheme</td>
-                    <td className="px-4 py-3 text-[#4A5653]">Block A &amp; B</td>
-                    <td className="px-4 py-3 text-[#4A5653]">5 &amp; 10 Marla</td>
-                    <td className="px-4 py-3 text-right font-semibold text-[#135047]">380</td>
-                    <td className="px-4 py-3 text-right font-semibold">70</td>
-                  </tr>
-                  <tr>
-                    <td className="px-4 py-3 font-medium">Homes Scheme</td>
-                    <td className="px-4 py-3 text-[#4A5653]">Block C</td>
-                    <td className="px-4 py-3 text-[#4A5653]">5, 7 &amp; 10 Marla</td>
-                    <td className="px-4 py-3 text-right font-semibold text-[#135047]">198</td>
-                    <td className="px-4 py-3 text-right font-semibold">42</td>
-                  </tr>
-                  <tr>
-                    <td className="px-4 py-3 font-medium">City Scheme</td>
-                    <td className="px-4 py-3 text-[#4A5653]">Executive Block</td>
-                    <td className="px-4 py-3 text-[#4A5653]">10 Marla &amp; 1 Kanal</td>
-                    <td className="px-4 py-3 text-right font-semibold text-[#135047]">314</td>
-                    <td className="px-4 py-3 text-right font-semibold">236</td>
-                  </tr>
+                <tbody className="divide-y divide-line/70 tabular-nums">
+                  {overviewRows.map((row) => (
+                    <tr key={`${row.project}-${row.block}`}>
+                      <td className="px-4 py-3 font-medium">{row.project}</td>
+                      <td className="px-4 py-3 text-muted">{row.block}</td>
+                      <td className="px-4 py-3 text-muted">{row.sizes}</td>
+                      <td className="px-4 py-3 text-end font-semibold text-brand-700">
+                        <bdi dir="ltr">{row.booked}</bdi>
+                      </td>
+                      <td className="px-4 py-3 text-end font-semibold">
+                        <bdi dir="ltr">{row.available}</bdi>
+                      </td>
+                    </tr>
+                  ))}
                 </tbody>
               </table>
             </div>
@@ -143,229 +170,205 @@ export function InteractiveLedgerPreview() {
         </div>
       )}
 
-      {/* TAB 2: CUSTOMERS, BOOKINGS & INSTALLMENT LEDGER */}
+      {/* TAB 2: BOOKINGS */}
       {tab === "bookings" && (
         <div className="mt-5 space-y-4">
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 tabular-nums">
-            <div className="rounded-2xl bg-[#0B2E2A]/85 border border-white/10 p-4">
-              <div className="text-[12px] text-[#F5F4EE]/65">Customer &amp; Booking</div>
-              <div className="mt-1 text-[18px] font-semibold text-[#F5F4EE]">
-                Plot C-14 · Homes Scheme
-              </div>
-              <div className="mt-1 text-[11px] text-[#F5F4EE]/65">
-                Buyer: Tariq Mahmood · 10 Marla
-              </div>
+            <div className="rounded-2xl bg-brand-900/85 border border-bg/10 p-4">
+              <div className="text-[12px] text-on-dark-muted">{t("bookings.card1Label")}</div>
+              <div className="mt-1 text-[18px] font-semibold text-bg">{t("bookings.card1Title")}</div>
+              <div className="mt-1 text-[11px] text-on-dark-muted">{t("bookings.card1Sub")}</div>
             </div>
-            <div className="rounded-2xl bg-[#0B2E2A]/85 border border-white/10 p-4">
-              <div className="text-[12px] text-[#F5F4EE]/65">Confirmed Paid</div>
-              <div className="mt-1 text-[20px] font-semibold text-[#E3F3EE]">
-                PKR 4,850,000
+            <div className="rounded-2xl bg-brand-900/85 border border-bg/10 p-4">
+              <div className="text-[12px] text-on-dark-muted">{t("bookings.card2Label")}</div>
+              <div className="mt-1 text-[20px] font-semibold text-bg">
+                <bdi dir="ltr">{t("bookings.card2Value")}</bdi>
               </div>
-              <div className="mt-1 text-[11px] text-[#1B7C63] font-medium">
-                Advance + confirmed installments
-              </div>
+              <div className="mt-1 text-[11px] text-brand-300 font-medium">{t("bookings.card2Sub")}</div>
             </div>
-            <div className="rounded-2xl bg-[#0B2E2A]/85 border border-white/10 p-4">
-              <div className="text-[12px] text-[#F5F4EE]/65">Remaining Plot Balance</div>
-              <div className="mt-1 text-[20px] font-semibold text-[#F2A93B]">
-                PKR 2,409,500
+            <div className="rounded-2xl bg-brand-900/85 border border-bg/10 p-4">
+              <div className="text-[12px] text-on-dark-muted">{t("bookings.card3Label")}</div>
+              <div className="mt-1 text-[20px] font-semibold text-brand-300">
+                <bdi dir="ltr">{t("bookings.card3Value")}</bdi>
               </div>
-              <div className="mt-1 text-[11px] text-[#F5F4EE]/60">
-                Auto-completes at PKR 0
-              </div>
+              <div className="mt-1 text-[11px] text-on-dark-muted">{t("bookings.card3Sub")}</div>
             </div>
           </div>
 
-          <div className="rounded-2xl bg-[#FFFFFF] text-[#0F1C1A] border border-[#DAD8CC] overflow-hidden">
+          <div className="rounded-2xl bg-white text-text border border-line overflow-hidden">
             <div className="overflow-x-auto">
-              <table className="w-full text-left text-[13px]">
-                <thead className="bg-[#F5F4EE] border-b border-[#DAD8CC] text-[11px] uppercase tracking-[0.07em] text-[#4A5653]">
+              <table className="w-full text-start text-[13px]">
+                <thead className="bg-bg border-b border-line text-[11px] uppercase tracking-[0.07em] text-muted">
                   <tr>
-                    <th className="px-4 py-3 font-semibold">Entry</th>
-                    <th className="px-4 py-3 font-semibold">Voucher / Consumer No.</th>
-                    <th className="px-4 py-3 font-semibold">Date</th>
-                    <th className="px-4 py-3 font-semibold text-right">Amount (PKR)</th>
-                    <th className="px-4 py-3 font-semibold text-right">Status</th>
+                    <th className="px-4 py-3 font-semibold text-start">{t("bookings.colEntry")}</th>
+                    <th className="px-4 py-3 font-semibold text-start">{t("bookings.colVoucher")}</th>
+                    <th className="px-4 py-3 font-semibold text-start">{t("bookings.colDate")}</th>
+                    <th className="px-4 py-3 font-semibold text-end">{t("bookings.colAmount")}</th>
+                    <th className="px-4 py-3 font-semibold text-end">{t("bookings.colStatus")}</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-[#DAD8CC]/70 tabular-nums">
-                  <tr>
-                    <td className="px-4 py-3 font-medium">Booking Advance</td>
-                    <td className="px-4 py-3 font-mono text-[#4A5653]">9042-408901</td>
-                    <td className="px-4 py-3 text-[#4A5653]">14 Sep</td>
-                    <td className="px-4 py-3 text-right font-semibold">2,500,000</td>
-                    <td className="px-4 py-3 text-right">
-                      <span className="inline-flex items-center gap-1 rounded-full bg-[#E3F3EE] px-2.5 py-0.5 text-[12px] font-semibold text-[#135047]">
-                        <CheckCircle2 className="h-3 w-3 text-[#1B7C63]" /> Paid
-                      </span>
-                    </td>
-                  </tr>
-                  <tr>
-                    <td className="px-4 py-3 font-medium">Installment 01</td>
-                    <td className="px-4 py-3 font-mono text-[#4A5653]">9042-408908</td>
-                    <td className="px-4 py-3 text-[#4A5653]">12 Oct</td>
-                    <td className="px-4 py-3 text-right font-semibold">2,350,000</td>
-                    <td className="px-4 py-3 text-right">
-                      <span className="inline-flex items-center gap-1 rounded-full bg-[#E3F3EE] px-2.5 py-0.5 text-[12px] font-semibold text-[#135047]">
-                        <CheckCircle2 className="h-3 w-3 text-[#1B7C63]" /> Paid
-                      </span>
-                    </td>
-                  </tr>
-                  <tr>
-                    <td className="px-4 py-3 font-medium">Installment 02 + Development Charge</td>
-                    <td className="px-4 py-3 font-mono text-[#4A5653]">9042-408912</td>
-                    <td className="px-4 py-3 text-[#4A5653]">Due 12 Dec</td>
-                    <td className="px-4 py-3 text-right font-semibold">1,240,500</td>
-                    <td className="px-4 py-3 text-right">
-                      <span className="inline-flex items-center gap-1 rounded-full bg-[#FDF1DC] px-2.5 py-0.5 text-[12px] font-semibold text-[#8C5B0D]">
-                        <Clock className="h-3 w-3 text-[#F2A93B]" /> Awaiting
-                      </span>
-                    </td>
-                  </tr>
+                <tbody className="divide-y divide-line/70 tabular-nums">
+                  {bookingRows.map((row) => (
+                    <tr key={row.voucher}>
+                      <td className="px-4 py-3 font-medium">{row.entry}</td>
+                      <td className="px-4 py-3 font-mono text-muted">
+                        <bdi dir="ltr">{row.voucher}</bdi>
+                      </td>
+                      <td className="px-4 py-3 text-muted">
+                        <bdi dir="ltr">{row.date}</bdi>
+                      </td>
+                      <td className="px-4 py-3 text-end font-semibold">
+                        <bdi dir="ltr">{row.amount}</bdi>
+                      </td>
+                      <td className="px-4 py-3 text-end">
+                        {row.status === "Paid" ? (
+                          <span className="inline-flex items-center gap-1 rounded-full bg-paid-bg px-2.5 py-0.5 text-[12px] font-semibold text-paid-fg">
+                            <CheckCircle2 className="h-3 w-3 text-brand-500" /> {t("bookings.statusPaid")}
+                          </span>
+                        ) : (
+                          <span className="inline-flex items-center gap-1 rounded-full bg-awaiting-bg px-2.5 py-0.5 text-[12px] font-semibold text-awaiting-fg">
+                            <Clock className="h-3 w-3 text-awaiting-fg" /> {t("bookings.statusAwaiting")}
+                          </span>
+                        )}
+                      </td>
+                    </tr>
+                  ))}
                 </tbody>
               </table>
             </div>
-            <div className="border-t border-[#DAD8CC] bg-[#F5F4EE]/70 px-4 py-2.5 flex flex-wrap items-center justify-between gap-2 text-[11px] text-[#4A5653]">
-              <span>Statuses: Pending · Processing · Partial · Paid · Completed · Failed · Returned</span>
-              <span className="font-medium text-[#135047]">
-                Optional Bank Collection can be toggled on or off per society
+            <div className="border-t border-line bg-bg/70 px-4 py-2.5 flex flex-wrap items-center justify-between gap-2 text-[11px] text-muted">
+              <span>{t("bookings.footerStatuses")}</span>
+              <span className="font-medium text-brand-700">
+                {t("bookings.footerNote")}
               </span>
             </div>
           </div>
         </div>
       )}
 
-      {/* TAB 3: REFUNDS, EMPLOYEES & PETTY CASH / EXPENSES */}
+      {/* TAB 3: OPERATIONS */}
       {tab === "operations" && (
         <div className="mt-5 grid grid-cols-1 lg:grid-cols-2 gap-4">
-          {/* Refund & Plot Release */}
-          <div className="rounded-2xl bg-[#FFFFFF] text-[#0F1C1A] border border-[#DAD8CC] p-5">
-            <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#DAD8CC] pb-3.5">
+          <div className="rounded-2xl bg-white text-text border border-line p-5">
+            <div className="flex flex-wrap items-center justify-between gap-2 border-b border-line pb-3.5">
               <div>
-                <div className="text-[11px] font-semibold uppercase tracking-[0.08em] text-[#5B6663]">
-                  REFUND &amp; CANCELLATION
+                <div className="text-[11px] font-semibold uppercase tracking-[0.08em] text-muted">
+                  {t("operations.refundEyebrow")}
                 </div>
-                <div className="mt-0.5 text-[16px] font-semibold text-[#0B2E2A]">
-                  Plot 09, Block B · Released to Stock
+                <div className="mt-0.5 text-[16px] font-semibold text-brand-900">
+                  {t("operations.refundTitle")}
                 </div>
               </div>
-              <span className="inline-flex items-center gap-1 rounded-full bg-[#ECEAE2] px-2.5 py-1 text-[11px] font-semibold text-[#4A5653]">
-                <RotateCcw className="h-3 w-3" /> (Returned)
+              <span className="inline-flex items-center gap-1 rounded-full bg-returned-bg px-2.5 py-1 text-[11px] font-semibold text-returned-fg">
+                <RotateCcw className="h-3 w-3" /> {t("operations.refundBadge")}
               </span>
             </div>
 
             <div className="mt-4 grid grid-cols-3 gap-2.5 tabular-nums text-[12px]">
-              <div className="rounded-xl bg-[#F5F4EE] p-3 border border-[#DAD8CC]">
-                <div className="text-[#5B6663]">Confirmed</div>
-                <div className="mt-1 text-[15px] font-semibold">PKR 1,800,000</div>
+              <div className="rounded-xl bg-bg p-3 border border-line">
+                <div className="text-muted">{t("operations.confirmedLabel")}</div>
+                <div className="mt-1 text-[15px] font-semibold">
+                  <bdi dir="ltr">PKR 1,800,000</bdi>
+                </div>
               </div>
-              <div className="rounded-xl bg-[#F5F4EE] p-3 border border-[#DAD8CC]">
-                <div className="text-[#5B6663]">Deduction</div>
-                <div className="mt-1 text-[15px] font-semibold">PKR 150,000</div>
+              <div className="rounded-xl bg-bg p-3 border border-line">
+                <div className="text-muted">{t("operations.deductionLabel")}</div>
+                <div className="mt-1 text-[15px] font-semibold">
+                  <bdi dir="ltr">PKR 150,000</bdi>
+                </div>
               </div>
-              <div className="rounded-xl bg-[#E3F3EE] p-3 border border-[#1B7C63]/25">
-                <div className="text-[#135047]">Net Refund</div>
-                <div className="mt-1 text-[15px] font-semibold text-[#0B2E2A]">PKR 1,650,000</div>
+              <div className="rounded-xl bg-paid-bg p-3 border border-brand-500/25">
+                <div className="text-paid-fg">{t("operations.netRefundLabel")}</div>
+                <div className="mt-1 text-[15px] font-semibold text-brand-900">
+                  <bdi dir="ltr">PKR 1,650,000</bdi>
+                </div>
               </div>
             </div>
-            <p className="mt-3 text-[12px] text-[#4A5653]">
-              Refund installments track payout progress (Pending, Processing, Partial, Completed) without exceeding net refund.
+            <p className="mt-3 text-[12px] text-muted">
+              {t("operations.refundNote")}
             </p>
           </div>
 
-          {/* Employee Salary & Petty Cash */}
-          <div className="rounded-2xl bg-[#FFFFFF] text-[#0F1C1A] border border-[#DAD8CC] p-5 flex flex-col justify-between gap-4">
+          <div className="rounded-2xl bg-white text-text border border-line p-5 flex flex-col justify-between gap-4">
             <div className="space-y-3">
-              <div className="flex items-center justify-between border-b border-[#DAD8CC] pb-3">
+              <div className="flex items-center justify-between border-b border-line pb-3">
                 <div className="flex items-center gap-2">
-                  <Users className="h-4 w-4 text-[#1B7C63]" />
-                  <span className="text-[14px] font-semibold text-[#0B2E2A]">
-                    Staff Salaries &amp; Dealer Commission
+                  <Users className="h-4 w-4 text-brand-500" />
+                  <span className="text-[14px] font-semibold text-brand-900">
+                    {t("operations.staffTitle")}
                   </span>
                 </div>
-                <span className="text-[11px] font-semibold text-[#135047] bg-[#E3F3EE] px-2.5 py-0.5 rounded-full">
-                  CNIC Deduplicated
+                <span className="text-[11px] font-semibold text-paid-fg bg-paid-bg px-2.5 py-0.5 rounded-full">
+                  {t("operations.staffBadge")}
                 </span>
               </div>
               <div className="flex items-center justify-between text-[13px] tabular-nums">
-                <span className="text-[#4A5653]">Employee Payroll (Dated Salary History)</span>
-                <span className="font-semibold text-[#0B2E2A]">Monthly Register</span>
+                <span className="text-muted">{t("operations.payrollLabel")}</span>
+                <span className="font-semibold text-brand-900">{t("operations.payrollValue")}</span>
               </div>
               <div className="flex items-center justify-between text-[13px] tabular-nums">
-                <span className="text-[#4A5653]">Petty Cash Entry (Site Maintenance)</span>
-                <span className="inline-flex items-center gap-1 text-[12px] font-semibold text-[#135047]">
-                  <Receipt className="h-3.5 w-3.5" /> Receipt Photo Attached
+                <span className="text-muted">{t("operations.pettyLabel")}</span>
+                <span className="inline-flex items-center gap-1 text-[12px] font-semibold text-brand-700">
+                  <Receipt className="h-3.5 w-3.5" /> {t("operations.pettyValue")}
                 </span>
               </div>
               <div className="flex items-center justify-between text-[13px] tabular-nums">
-                <span className="text-[#4A5653]">Society Loans &amp; Land Investments</span>
-                <span className="font-semibold text-[#0B2E2A]">Tracked in Cash Flow</span>
+                <span className="text-muted">{t("operations.loansLabel")}</span>
+                <span className="font-semibold text-brand-900">{t("operations.loansValue")}</span>
               </div>
             </div>
           </div>
         </div>
       )}
 
-      {/* TAB 4: REPORTS & CUSTOMER SELF-SERVICE PORTAL */}
+      {/* TAB 4: PORTAL */}
       {tab === "portal" && (
         <div className="mt-5 grid grid-cols-1 lg:grid-cols-2 gap-4">
-          {/* Reports & Analytics */}
-          <div className="rounded-2xl bg-[#FFFFFF] text-[#0F1C1A] border border-[#DAD8CC] p-5">
-            <div className="flex items-center justify-between border-b border-[#DAD8CC] pb-3">
+          <div className="rounded-2xl bg-white text-text border border-line p-5">
+            <div className="flex items-center justify-between border-b border-line pb-3">
               <div className="flex items-center gap-2">
-                <FileText className="h-4 w-4 text-[#1B7C63]" />
-                <span className="text-[15px] font-semibold text-[#0B2E2A]">
-                  14 Management &amp; Audit Reports
+                <FileText className="h-4 w-4 text-brand-500" />
+                <span className="text-[15px] font-semibold text-brand-900">
+                  {t("portal.reportsTitle")}
                 </span>
               </div>
-              <span className="text-[11px] font-semibold text-[#135047] bg-[#E3F3EE] px-2.5 py-0.5 rounded-full">
-                Screen &amp; PDF
+              <span className="text-[11px] font-semibold text-paid-fg bg-paid-bg px-2.5 py-0.5 rounded-full">
+                {t("portal.reportsBadge")}
               </span>
             </div>
-            <ul className="mt-3.5 space-y-2 text-[13px] text-[#4A5653]">
-              <li className="flex items-center justify-between">
-                <span>Customer / Plot Statement &amp; Booking Reports</span>
-                <span className="font-semibold text-[#0B2E2A]">PDF</span>
-              </li>
-              <li className="flex items-center justify-between">
-                <span>Plot Inventory &amp; Plot Payment Status</span>
-                <span className="font-semibold text-[#0B2E2A]">PDF</span>
-              </li>
-              <li className="flex items-center justify-between">
-                <span>Collection Report (Project, Block &amp; Plot)</span>
-                <span className="font-semibold text-[#135047]">Screen</span>
-              </li>
-              <li className="flex items-center justify-between">
-                <span>Refund, Commission, Payroll, Petty Cash &amp; Cash Flow</span>
-                <span className="font-semibold text-[#0B2E2A]">PDF</span>
-              </li>
+            <ul className="mt-3.5 space-y-2 text-[13px] text-muted">
+              {reportItems.map((rep) => (
+                <li key={rep.name} className="flex items-center justify-between">
+                  <span>{rep.name}</span>
+                  <span className="font-semibold text-brand-900">{rep.tag}</span>
+                </li>
+              ))}
             </ul>
           </div>
 
-          {/* Customer Portal */}
-          <div className="rounded-2xl bg-[#FFFFFF] text-[#0F1C1A] border border-[#DAD8CC] p-5">
-            <div className="flex items-center justify-between border-b border-[#DAD8CC] pb-3">
+          <div className="rounded-2xl bg-white text-text border border-line p-5">
+            <div className="flex items-center justify-between border-b border-line pb-3">
               <div className="flex items-center gap-2">
                 <KeyPStamp className="w-6 h-7 shrink-0" />
                 <div>
-                  <div className="text-[11px] font-semibold uppercase tracking-[0.08em] text-[#1B7C63]">
-                    CUSTOMER SELF-SERVICE PORTAL
+                  <div className="text-[11px] font-semibold uppercase tracking-[0.08em] text-brand-500">
+                    {t("portal.portalEyebrow")}
                   </div>
-                  <div className="text-[15px] font-semibold text-[#0B2E2A]">
-                    Phone-Number Login for Plot Buyers
+                  <div className="text-[15px] font-semibold text-brand-900">
+                    {t("portal.portalTitle")}
                   </div>
                 </div>
               </div>
-              <Smartphone className="h-4 w-4 text-[#1B7C63]" />
+              <Smartphone className="h-4 w-4 text-brand-500" />
             </div>
-            <div className="mt-3.5 space-y-2 text-[13px] text-[#4A5653]">
+            <div className="mt-3.5 space-y-2 text-[13px] text-muted">
               <div className="flex items-center gap-2">
-                <ShieldCheck className="h-4 w-4 text-[#1B7C63] shrink-0" />
-                <span>Buyers see only their own plots, installments, and charges.</span>
+                <ShieldCheck className="h-4 w-4 text-brand-500 shrink-0" />
+                <span>{t("portal.portalPoint1")}</span>
               </div>
               <div className="flex items-center gap-2">
-                <CheckCircle2 className="h-4 w-4 text-[#1B7C63] shrink-0" />
-                <span>View receipts, print payment vouchers, and download Plot Statement PDFs.</span>
+                <CheckCircle2 className="h-4 w-4 text-brand-500 shrink-0" />
+                <span>{t("portal.portalPoint2")}</span>
               </div>
             </div>
           </div>

@@ -1,38 +1,53 @@
 @import "tailwindcss";
 
-@theme inline {
-  /* Brand Palette — Plotly Brand Identity */
-  --color-cypress: #0B2E2A;
-  --color-pine: #135047;
-  --color-fern: #1B7C63;
-  --color-peg: #F2A93B;
-  --color-paper: #F5F4EE;
-  --color-ink: #0F1C1A;
-  --color-ink-muted: #4A5653;
-  --color-ink-subtle: #5B6663;
-  --color-border: #DAD8CC;
+:root {
+  --brand-900: #1B1553;
+  --brand-700: #3B2FB5;
+  --brand-500: #4F3FE0;
+  --brand-300: #A79BFF;
+  --accent: #FF7A1A;
+  --bg: #F5F3FF;
+  --text: #14102E;
+  --muted: #54507A;
+  --line: #DDD8F5;
+  --on-dark-muted: #CBC6F2;
 
   /* Status Chips */
-  --color-paid-bg: #E3F3EE;
-  --color-paid-fg: #135047;
-  --color-awaiting-bg: #FDF1DC;
-  --color-awaiting-fg: #8C5B0D;
-  --color-returned-bg: #ECEAE2;
-  --color-returned-fg: #4A5653;
+  --paid-fg: #3B2FB5;
+  --paid-bg: #E6E2FF;
+  --awaiting-fg: #8A3A00;
+  --awaiting-bg: #FFE9D6;
+  --returned-fg: #54507A;
+  --returned-bg: #ECEAF5;
+  --failed-fg: #B3261E;
+  --failed-bg: #FDE8E6;
+}
+
+@theme inline {
+  --color-brand-900: var(--brand-900);
+  --color-brand-700: var(--brand-700);
+  --color-brand-500: var(--brand-500);
+  --color-brand-300: var(--brand-300);
+  --color-accent: var(--accent);
+  --color-bg: var(--bg);
+  --color-text: var(--text);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+  --color-on-dark-muted: var(--on-dark-muted);
+
+  /* Status Chips */
+  --color-paid-bg: var(--paid-bg);
+  --color-paid-fg: var(--paid-fg);
+  --color-awaiting-bg: var(--awaiting-bg);
+  --color-awaiting-fg: var(--awaiting-fg);
+  --color-returned-bg: var(--returned-bg);
+  --color-returned-fg: var(--returned-fg);
+  --color-failed-bg: var(--failed-bg);
+  --color-failed-fg: var(--failed-fg);
 
   /* Typography */
   --font-display: var(--font-bricolage), ui-sans-serif, system-ui, sans-serif;
   --font-sans: var(--font-geist), ui-sans-serif, system-ui, sans-serif;
-}
-
-:root {
-  --brand-900: #0B2E2A;
-  --brand-700: #135047;
-  --brand-500: #1B7C63;
-  --accent: #F2A93B;
-  --bg: #F5F4EE;
-  --text: #0F1C1A;
-  --border-subtle: #DAD8CC;
 }
 
 html {
@@ -60,8 +75,8 @@ html.lenis body {
 }
 
 body {
-  background-color: #F5F4EE;
-  color: #0F1C1A;
+  background-color: var(--bg);
+  color: var(--text);
   font-feature-settings: "tnum" 1, "cv02" 1, "cv03" 1;
   -webkit-font-smoothing: antialiased;
   overflow-x: clip;
@@ -71,7 +86,6 @@ body {
   font-variant-numeric: tabular-nums;
 }
 
-/* Display typography matching Brand Identity PDF 03/04 */
 .font-display-h1 {
   font-family: var(--font-display);
   font-weight: 600;
@@ -93,26 +107,54 @@ body {
   line-height: 1.2;
 }
 
-/* Subtle paper grain grid overlay */
+/* Subtle survey grid overlay */
 .survey-grid {
   background-image:
-    linear-gradient(to right, rgba(11, 46, 42, 0.045) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(11, 46, 42, 0.045) 1px, transparent 1px);
+    linear-gradient(to right, color-mix(in srgb, var(--brand-900) 5%, transparent) 1px, transparent 1px),
+    linear-gradient(to bottom, color-mix(in srgb, var(--brand-900) 5%, transparent) 1px, transparent 1px);
   background-size: 48px 48px;
 }
 
 .survey-grid-dark {
   background-image:
-    linear-gradient(to right, rgba(245, 244, 238, 0.06) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(245, 244, 238, 0.06) 1px, transparent 1px);
+    linear-gradient(to right, color-mix(in srgb, var(--bg) 6%, transparent) 1px, transparent 1px),
+    linear-gradient(to bottom, color-mix(in srgb, var(--bg) 6%, transparent) 1px, transparent 1px);
   background-size: 48px 48px;
 }
 
-/* Marquee / ribbon smooth hardware acceleration */
 @media (prefers-reduced-motion: reduce) {
   .animate-float,
   .sw-motion {
     animation: none !important;
     transition: none !important;
   }
+}
+
+/* Urdu Nastaliq typography & RTL ligature protection */
+html[lang="ur"] body {
+  font-family: var(--font-urdu), var(--font-sans);
+  line-height: 2.05;
+}
+
+html[lang="ur"] .font-display-h1,
+html[lang="ur"] .font-display-h2,
+html[lang="ur"] .font-display-h3 {
+  font-family: var(--font-urdu), var(--font-display);
+  letter-spacing: 0 !important;
+  line-height: 2 !important;
+}
+
+html[lang="ur"] .uppercase {
+  text-transform: none !important;
+  letter-spacing: 0 !important;
+}
+
+html[lang="ur"] [class*="tracking-"] {
+  letter-spacing: 0 !important;
+}
+
+html[lang="ur"] .plotly-wordmark {
+  font-family: var(--font-bricolage), ui-sans-serif, system-ui, sans-serif !important;
+  letter-spacing: -0.045em !important;
+  line-height: 1 !important;
 }

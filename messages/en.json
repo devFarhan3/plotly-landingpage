@@ -1,0 +1,571 @@
+{
+  "Metadata": {
+    "title": "Plotly — Every plot. Every rupee. Accounted for.",
+    "titleTemplate": "%s | Plotly",
+    "description": "Plot and housing society software for Pakistan. Track plots, bookings, monthly installments, bank-confirmed vouchers, refunds, dealer commissions, petty cash, and buyer portals in one calm ledger.",
+    "ogTitle": "Plotly — Every plot. Every rupee. Accounted for.",
+    "ogDescription": "Know what is paid. Chase what is not. One central record for housing societies in Pakistan: plots, consumer vouchers, bank confirmations, refunds, and customer portals.",
+    "twitterDescription": "Plot and housing society software for Pakistan. Bank-confirmed installments, zero double-bookings, and 14 audit-ready PDF reports.",
+    "ogAlt": "Plotly — Plot & Housing Society Software for Pakistan"
+  },
+  "LanguageSwitcher": {
+    "ariaLabel": "Switch language",
+    "en": "English",
+    "ur": "اردو"
+  },
+  "Navbar": {
+    "homeAria": "Plotly Home",
+    "howItWorks": "How It Works",
+    "modules": "Modules",
+    "ledger": "Ledger",
+    "pricing": "Pricing",
+    "faq": "FAQ",
+    "menu": "Menu",
+    "close": "Close",
+    "openMenu": "Open menu",
+    "closeMenu": "Close menu",
+    "navigation": "NAVIGATION",
+    "systemPortal": "System Portal",
+    "openSystemPortal": "↳ Open System Portal",
+    "bookWalkthrough": "Book a walkthrough"
+  },
+  "Preloader": {
+    "tagline": "EVERY PLOT · EVERY RUPEE · ACCOUNTED FOR"
+  },
+  "Hero": {
+    "eyebrow": "Complete Housing Society Management Software",
+    "credibility": "For Owners, Administrators, Plot Developers & Management Companies",
+    "headlineLine1": "Manage Your Entire Housing Society Business",
+    "headlineLine2": "in One Place.",
+    "subtitle": "From plot inventory and customer bookings to installments, refunds, staff management and financial reporting. Plotly simplifies every operation of your housing society through one centralized platform.",
+    "primaryCta": "Book a Free Demo",
+    "secondaryCta": "Explore Features",
+    "plansNote": "Pricing tailored to the modules your society activates · 30-second inquiry",
+    "scrollBadge": "SCROLL WORLD · FLY THROUGH · ",
+    "kpiDoubleBookings": "Core Modules",
+    "kpiAuditPdfs": "Reports",
+    "kpiBankLocked": "User Roles",
+    "heroImgAlt": "Isometric housing society diorama showing blocks, roads, and booked corner plot",
+    "paidCardEyebrow": "Homes scheme · Block C",
+    "paidCardBadge": "Paid",
+    "paidCardTitlePrefix": "Plot 14 ·",
+    "paidCardTitleAmount": "PKR 4,850,000",
+    "paidCardTitleSuffix": "received",
+    "paidCardSubPrefix": "Bank confirmed · Consumer no.",
+    "paidCardConsumer": "9042-408912",
+    "awaitingCardEyebrow": "Voucher Issued · Awaiting",
+    "awaitingCardAmount": "PKR 1,240,500",
+    "awaitingCardSuffix": "awaiting"
+  },
+  "TrustStrip": {
+    "ariaLabel": "Core guarantees",
+    "items": [
+      {
+        "title": "Bank-Locked Paid",
+        "description": "Collection totals update only after bank confirmation."
+      },
+      {
+        "title": "Zero Double Bookings",
+        "description": "One active file per plot with full transfer history."
+      },
+      {
+        "title": "14 Audit-Ready PDFs",
+        "description": "Vouchers, plot ledgers, defaulters & bank statements."
+      },
+      {
+        "title": "1-Day Society Setup",
+        "description": "Import existing Excel plot sheets and go live fast."
+      }
+    ]
+  },
+  "Overview": {
+    "eyebrow": "WHY PLOTLY EXISTS",
+    "subtitle": "Built for society owners and operational officers drowning in registers and Excel files.",
+    "statement": "One central record of every plot, customer, and installment so a balance is never a guess.",
+    "card1Badge": "Centralized Operations",
+    "card1Title": "Every module in one place",
+    "card1Body": "Replace scattered registers and Excel files. Projects, blocks, plots, customers, bookings, installments, refunds, commissions, staff salaries, petty cash, loans, and land investments all work together.",
+    "card1Rule": "Rule: Configurable per society",
+    "card1Tag": "12 Modules",
+    "card2Badge": "Visibility & Control",
+    "card2Title": "Customer Portal & 14 Reports",
+    "card2Body": "Customers log in with their registered phone number to view their own plots, installments, charges, receipts, and statements—while management generates screen and PDF reports on demand.",
+    "card2Rule": "Rule: Role-based staff & buyer isolation",
+    "card2Tag": "14 Reports"
+  },
+  "ScrollWorld": {
+    "ariaLabel": "Plotly Scroll-World Fly-Through",
+    "eyebrowFallback": "SCROLL WORLD ARCHITECTURE",
+    "titleFallback": "One centralized platform for every housing society operation.",
+    "stageTitle": "Scroll-World Fly-Through",
+    "scene": "Scene",
+    "flight": "Flight",
+    "keepScrolling": "Keep scrolling",
+    "callouts": [
+      "Plot & Project Setup",
+      "Bookings & Installments",
+      "Staff, Expenses & Loans",
+      "Reports & Buyer Portal"
+    ],
+    "chapters": [
+      {
+        "id": "setup",
+        "step": "01",
+        "label": "Projects & Plots",
+        "eyebrow": "DEFINITION · PLOT MANAGEMENT",
+        "title": "Define projects, blocks, and plots in one master list.",
+        "body": "Set up Homes or City schemes, add blocks, and record every plot with its plot number and size. A plot is either booked or available—preventing duplicate bookings across your office.",
+        "tags": ["Multi-project setup", "Unique plot numbers", "Booked vs Available"],
+        "metricLabel": "MASTER INVENTORY",
+        "metricValue": "Projects · Blocks · Plots",
+        "statusLabel": "Booked",
+        "statusDetail": "Plot 14, Block C · 10 Marla"
+      },
+      {
+        "id": "booking",
+        "step": "02",
+        "label": "Bookings & Installments",
+        "eyebrow": "CUSTOMERS · BOOKINGS · VOUCHERS",
+        "title": "Register buyers, book plots, and manage installments.",
+        "body": "Enter total price, discount, advance, and payment method. Add monthly installments and extra charges as agreed with the customer—each entry generates a printable voucher with a unique consumer number.",
+        "tags": ["Month-by-month installments", "Extra charges", "Auto vouchers"],
+        "metricLabel": "CUSTOMER LEDGER",
+        "metricValue": "Advance · Installments · Charges",
+        "statusLabel": "Awaiting",
+        "statusDetail": "Voucher issued · Payment tracking"
+      },
+      {
+        "id": "operations",
+        "step": "03",
+        "label": "Operations & Treasury",
+        "eyebrow": "REFUNDS · STAFF · EXPENSES · LOANS",
+        "title": "Run refunds, commissions, salaries, and expenses together.",
+        "body": "Handle booking cancellations with one-step plot release, track CNIC-unique dealer commissions, pay employee salaries, attach receipt photos to petty cash, and manage society loans and land investments.",
+        "tags": ["Refunds & plot release", "Commissions & payroll", "Petty cash, loans & land"],
+        "metricLabel": "SOCIETY OPERATIONS",
+        "metricValue": "All Modules Connected",
+        "statusLabel": "Paid",
+        "statusDetail": "Cash flow & operations synced"
+      },
+      {
+        "id": "portal",
+        "step": "04",
+        "label": "Reports & Portal",
+        "eyebrow": "MANAGEMENT REPORTS · CUSTOMER PORTAL",
+        "title": "Ready reports for management. Self-service for buyers.",
+        "body": "Generate customer statements, booking, inventory, collection, refund, commission, and cash flow reports. Customers log in with their registered phone number to view their own plots, installments, charges, and statements.",
+        "tags": ["14 management reports", "Printable PDFs", "Customer phone login"],
+        "metricLabel": "REPORTING & PORTAL",
+        "metricValue": "14 Management Reports",
+        "statusLabel": "Paid",
+        "statusDetail": "Statements & portal active"
+      }
+    ]
+  },
+  "Ledger": {
+    "eyebrow": "INSIDE THE PLATFORM",
+    "title": "One workspace for every housing society operation.",
+    "subtitle": "Explore how Plotly connects your society overview, projects and plot inventory, customer bookings and installments, refunds, staff, expenses, reports, and the Customer Portal.",
+    "roles": [
+      {
+        "role": "Admin",
+        "detail": "Sets up projects, blocks, and plots, registers customers and bookings, manages users and roles, and views all reports."
+      },
+      {
+        "role": "Staff Roles",
+        "detail": "Custom roles (such as Operational Officer) with only the screens and actions the admin allows."
+      },
+      {
+        "role": "Customer Portal",
+        "detail": "Plot buyers log in to view their own plots, installments, charges, receipts, plot statements, and print vouchers."
+      },
+      {
+        "role": "Bank (Optional)",
+        "detail": "External integration that looks up vouchers and confirms payments when bank collection is enabled for a society."
+      }
+    ],
+    "preview": {
+      "workspaceTitle": "PLOTLY SOCIETY WORKSPACE · CENTRAL ADMIN",
+      "multiProject": "MULTI-PROJECT ISOLATION",
+      "roleBased": "ROLE-BASED ACCESS",
+      "eyebrow": "INTERACTIVE SOFTWARE PREVIEW",
+      "subtitle": "Explore projects, bookings, installments, refunds, staff, expenses, reports & buyer portal",
+      "tabs": {
+        "overview": "Overview & Projects",
+        "bookings": "Bookings & Installments",
+        "operations": "Refunds, Staff & Expenses",
+        "portal": "Reports & Portal"
+      },
+      "overview": {
+        "kpi1Label": "Total Projects",
+        "kpi1Value": "2 Schemes",
+        "kpi1Sub": "Homes & City",
+        "kpi2Label": "Total Plots",
+        "kpi2Value": "1,240",
+        "kpi2Sub": "892 Booked · 348 Available",
+        "kpi3Label": "Total Customers",
+        "kpi3Value": "764",
+        "kpi3Sub": "Portal logins active",
+        "kpi4Label": "Installment Collections",
+        "kpi4Value": "PKR 48.5M",
+        "kpi4Sub": "PKR 12.4M pending",
+        "tableTitle": "Project & Block Inventory Summary",
+        "tableSub": "Unique project, block & plot numbers",
+        "colProject": "Project",
+        "colBlock": "Block",
+        "colSizes": "Plot Sizes",
+        "colBooked": "Booked",
+        "colAvailable": "Available",
+        "rows": [
+          { "project": "Homes Scheme", "block": "Block A & B", "sizes": "5 & 10 Marla", "booked": "380", "available": "70" },
+          { "project": "Homes Scheme", "block": "Block C", "sizes": "5, 7 & 10 Marla", "booked": "198", "available": "42" },
+          { "project": "City Scheme", "block": "Executive Block", "sizes": "10 Marla & 1 Kanal", "booked": "314", "available": "236" }
+        ]
+      },
+      "bookings": {
+        "card1Label": "Customer & Booking",
+        "card1Title": "Plot C-14 · Homes Scheme",
+        "card1Sub": "Buyer: Tariq Mahmood · 10 Marla",
+        "card2Label": "Confirmed Paid",
+        "card2Value": "PKR 4,850,000",
+        "card2Sub": "Advance + confirmed installments",
+        "card3Label": "Remaining Plot Balance",
+        "card3Value": "PKR 2,409,500",
+        "card3Sub": "Auto-completes at PKR 0",
+        "colEntry": "Entry",
+        "colVoucher": "Voucher / Consumer No.",
+        "colDate": "Date",
+        "colAmount": "Amount (PKR)",
+        "colStatus": "Status",
+        "statusPaid": "Paid",
+        "statusAwaiting": "Awaiting",
+        "rows": [
+          { "entry": "Booking Advance", "voucher": "9042-408901", "date": "14 Sep", "amount": "2,500,000", "status": "Paid" },
+          { "entry": "Installment 01", "voucher": "9042-408908", "date": "12 Oct", "amount": "2,350,000", "status": "Paid" },
+          { "entry": "Installment 02 + Development Charge", "voucher": "9042-408912", "date": "Due 12 Dec", "amount": "1,240,500", "status": "Awaiting" }
+        ],
+        "footerStatuses": "Statuses: Pending · Processing · Partial · Paid · Completed · Failed · Returned",
+        "footerNote": "Optional Bank Collection can be toggled on or off per society"
+      },
+      "operations": {
+        "refundEyebrow": "REFUND & CANCELLATION",
+        "refundTitle": "Plot 09, Block B · Released to Stock",
+        "refundBadge": "(Returned)",
+        "confirmedLabel": "Confirmed",
+        "deductionLabel": "Deduction",
+        "netRefundLabel": "Net Refund",
+        "refundNote": "Refund installments track payout progress (Pending, Processing, Partial, Completed) without exceeding net refund.",
+        "staffTitle": "Staff Salaries & Dealer Commission",
+        "staffBadge": "CNIC Deduplicated",
+        "payrollLabel": "Employee Payroll (Dated Salary History)",
+        "payrollValue": "Monthly Register",
+        "pettyLabel": "Petty Cash Entry (Site Maintenance)",
+        "pettyValue": "Receipt Photo Attached",
+        "loansLabel": "Society Loans & Land Investments",
+        "loansValue": "Tracked in Cash Flow"
+      },
+      "portal": {
+        "reportsTitle": "14 Management & Audit Reports",
+        "reportsBadge": "Screen & PDF",
+        "reportItems": [
+          { "name": "Customer / Plot Statement & Booking Reports", "tag": "PDF" },
+          { "name": "Plot Inventory & Plot Payment Status", "tag": "PDF" },
+          { "name": "Collection Report (Project, Block & Plot)", "tag": "Screen" },
+          { "name": "Refund, Commission, Payroll, Petty Cash & Cash Flow", "tag": "PDF" }
+        ],
+        "portalEyebrow": "CUSTOMER SELF-SERVICE PORTAL",
+        "portalTitle": "Phone-Number Login for Plot Buyers",
+        "portalPoint1": "Buyers see only their own plots, installments, and charges.",
+        "portalPoint2": "View receipts, print payment vouchers, and download Plot Statement PDFs."
+      }
+    }
+  },
+  "Workflow": {
+    "eyebrow": "HOW THE SYSTEM WORKS",
+    "title": "From project setup to complete society control.",
+    "subtitle": "Define your projects, blocks, and plots once—then manage customer bookings, monthly installments, extra charges, refunds, staff, expenses, reports, and the Customer Portal from one place.",
+    "steps": [
+      {
+        "step": "01",
+        "title": "Set up projects, blocks & plots",
+        "description": "Create your housing projects, blocks, and plots with plot numbers and sizes, and set up staff roles and permissions.",
+        "meta": "Setup · Access Control"
+      },
+      {
+        "step": "02",
+        "title": "Register customers & book plots",
+        "description": "Register buyers, book plots with price, discount, and advance, and automatically mark the plot as booked with a printable voucher.",
+        "meta": "Booking · Customer Records"
+      },
+      {
+        "step": "03",
+        "title": "Manage installments, charges & operations",
+        "description": "Add monthly installments and extra charges (with optional bank confirmation), plus dealer commissions, staff salaries, petty cash, loans, and investments.",
+        "meta": "Installments · Operations"
+      },
+      {
+        "step": "04",
+        "title": "Generate reports, portal access & refunds",
+        "description": "Run 14 screen and PDF reports, give buyers self-service Customer Portal access, and handle cancellations or refunds cleanly in one step.",
+        "meta": "Reports · Customer Portal"
+      }
+    ]
+  },
+  "PlotInventory": {
+    "eyebrow": "LIVE BLOCK INVENTORY & WHY TEAMS SWITCH",
+    "title": "Every plot status at a glance. No spreadsheet guesswork.",
+    "subtitle": "Click any plot in Block C to inspect its live consumer number, bank-confirmed collection, and awaiting balance—then compare the old register workflow with Plotly.",
+    "gridTitle": "Block C · Interactive Plot Grid",
+    "gridSubtitle": "Select a plot tile to inspect its ledger state",
+    "filters": {
+      "All": "All",
+      "Paid": "Paid",
+      "Awaiting": "Awaiting",
+      "Available": "Available",
+      "Reserved": "Reserved"
+    },
+    "legendPaid": "Paid (Bank Confirmed)",
+    "legendAwaiting": "Awaiting Slip",
+    "legendAvailable": "Available",
+    "legendReserved": "Reserved",
+    "inspectorTitle": "Plot Inspector",
+    "plotPrefix": "Plot",
+    "consumerNo": "Consumer No.",
+    "bankConfirmedPaid": "Bank-Confirmed Paid",
+    "awaitingVoucher": "Awaiting Voucher",
+    "ctaButton": "See your society map live",
+    "beforeEyebrow": "Before Plotly",
+    "beforeBadge": "Manual Risk",
+    "beforeTitle": "Registers & Scattered Excel",
+    "oldWayItems": [
+      "Unconfirmed bank slips get typed into Excel as Paid",
+      "Hours spent matching voucher numbers against bank statements",
+      "Different Excel versions on the owner, dealer, and accounts desks",
+      "Buyers repeatedly calling the office just to ask their balance"
+    ],
+    "withEyebrow": "With Plotly",
+    "withBadge": "Bank-Verified",
+    "withTitle": "One Ledger & Consumer Vouchers",
+    "plotlyWayItems": [
+      "Bank confirmation date = exact collection date, never overstated",
+      "Auto-generated consumer numbers reconcile every rupee cleanly",
+      "One live plot file shared across Owner, Accounts, and Dealers",
+      "Buyers check their own Paid & Awaiting ledger via phone login"
+    ]
+  },
+  "Modules": {
+    "eyebrow": "COMPLETE SOCIETY PLATFORM",
+    "title": "Twelve modules. One centralized platform.",
+    "subtitle": "Manage plots, customers, bookings, installments, refunds, dealer commissions, employee salaries, petty cash, loans, land investments, reports, and the Customer Portal in one place.",
+    "ctaButton": "See all modules",
+    "items": [
+      { "code": "01", "name": "Plot & Project Management", "category": "Setup & Inventory", "summary": "Define multiple projects (Homes, City), blocks, plot sizes, charge types, and payment methods in one master plot list.", "rule": "Project, block, and plot numbers stay unique." },
+      { "code": "02", "name": "Customer Management", "category": "Buyers", "summary": "Register customers with CNIC and contact details, edit records, and automatically create their phone-login portal account.", "rule": "One central buyer record across all plots." },
+      { "code": "03", "name": "Booking & Installment Management", "category": "Sales & Collection", "summary": "Record price, discount, advance, monthly installments, and extra charges with printable vouchers and optional bank payment collection.", "rule": "Auto-completes when remaining balance hits zero." },
+      { "code": "04", "name": "Refund & Cancellation Management", "category": "Cancellations", "summary": "Calculate confirmed payments, record deductions, mark entries Returned, release the plot to stock, and pay refunds in parts.", "rule": "A booking can be refunded only once." },
+      { "code": "05", "name": "Dealer Commission Management", "category": "Dealers", "summary": "Track commissions by dealer, project, block, and plot. Dealers are matched or created automatically by CNIC.", "rule": "CNIC uniqueness prevents duplicate dealers." },
+      { "code": "06", "name": "Employee & Salary Management", "category": "Staff & Payroll", "summary": "Maintain employee records, log dated salary revisions, and record monthly salary payments with payment methods.", "rule": "Filter salary statements by employee and date." },
+      { "code": "07", "name": "Expenses & Petty Cash", "category": "Expenses", "summary": "Record everyday office and project expenses by type and date, with receipt photos attached directly to entries.", "rule": "Printable petty cash PDF includes receipt images." },
+      { "code": "08", "name": "Loan Management", "category": "Treasury", "summary": "Track loans taken by the society by borrower phone number, record repayments, and update loan status automatically.", "rule": "Borrowers are identified by unique phone number." },
+      { "code": "09", "name": "Investment Management", "category": "Land Purchases", "summary": "Record land or plot purchases from sellers with token amount, seller details, two witnesses, and seller installments.", "rule": "Same plot number cannot repeat in one project." },
+      { "code": "10", "name": "Reports & Analytics", "category": "Management", "summary": "Produce screen reports and printable PDFs across customer statements, bookings, inventory, collections, refunds, and cash flow.", "rule": "14 management reports across all modules." },
+      { "code": "11", "name": "Customer Portal", "category": "Buyer Self-Service", "summary": "Separate buyer login using registered phone number to view plots, installments, charges, receipts, and plot statements.", "rule": "Buyers see only their own records." },
+      { "code": "12", "name": "User Roles & Permissions", "category": "Access Control", "summary": "Create custom staff roles with screen- and action-level permissions, activate or deactivate users, and isolate society data.", "rule": "Every staff member sees only what their role allows." }
+    ],
+    "reportsEyebrow": "14 MANAGEMENT & AUDIT REPORTS",
+    "reportsTitle": "Screen reports and printable PDFs in one click.",
+    "reportsSubtitle": "Generate customer statements, booking reports, plot inventory reports, collection reports, refund reports, commission reports, and cash flow reports.",
+    "reports": [
+      { "name": "Customer / Plot Statement", "output": "PDF + Screen", "scope": "Full booking, advance, installments, charges, and remaining balance." },
+      { "name": "Monthly Installments", "output": "PDF + Screen", "scope": "Installments due versus confirmed collections for each month." },
+      { "name": "Booking Register", "output": "PDF + Screen", "scope": "Bookings in a period with plot price, advance, and remaining balance." },
+      { "name": "Sales & Collections: Collection", "output": "Screen", "scope": "Money collected in a date range by project, block, and plot-wise detail." },
+      { "name": "Plot Payment Status", "output": "PDF + Screen", "scope": "Payment progress across every sold plot file in a scheme." },
+      { "name": "Plot Inventory (Size-Wise)", "output": "PDF + Screen", "scope": "Sold and available plots grouped by Marla or Kanal size." },
+      { "name": "Transaction Report", "output": "PDF + Screen", "scope": "Bank transactions matched with vouchers: received vs awaiting." },
+      { "name": "Society Cash Flow", "output": "PDF + Screen", "scope": "Business-wide incoming collections against outgoing money." },
+      { "name": "Refund Report", "output": "PDF + Screen", "scope": "Confirmed payments, deductions, net refund, and payout installments." },
+      { "name": "Commission Report", "output": "PDF + Screen", "scope": "Commissions grouped by dealer CNIC, project, block, and month." },
+      { "name": "Employee Report", "output": "PDF + Screen", "scope": "Salary statement for selected employees by status and date range." },
+      { "name": "Petty Cash Report", "output": "PDF + Photos", "scope": "Project expenses grouped by category with attached receipt images." },
+      { "name": "Loan Reports", "output": "PDF + Screen", "scope": "Borrower lookup statement and overview of all society loans." },
+      { "name": "Investment Report", "output": "PDF + Screen", "scope": "Land and plot purchases from sellers and their installments." }
+    ]
+  },
+  "TargetAudience": {
+    "eyebrow": "WHO PLOTLY IS BUILT FOR",
+    "title": "Built for housing societies and plot developers.",
+    "subtitle": "Nothing is fixed to a single society—projects, blocks, plots, charge types, and expense types are configured by each organization.",
+    "items": [
+      {
+        "title": "Housing Society Owners",
+        "summary": "See bookings, collections, pending balances, commissions, payroll, petty cash, loans, and cash flow in one centralized platform.",
+        "scope": "Full society visibility & cash flow"
+      },
+      {
+        "title": "Housing Society Administrators",
+        "summary": "Set up projects, blocks, and plots, manage customer bookings and installments, control staff permissions, and generate all 14 reports.",
+        "scope": "Daily operations & role control"
+      },
+      {
+        "title": "Plot Developers",
+        "summary": "Manage multiple housing schemes under one installation, track land purchase investments, and keep plot availability accurate at all times.",
+        "scope": "Multi-project & land investment tracking"
+      },
+      {
+        "title": "Real Estate Management Companies",
+        "summary": "Run isolated workspaces per society with configurable modules, optional bank payment collection, and a dedicated Customer Portal for buyers.",
+        "scope": "Isolated society workspaces & buyer portal"
+      }
+    ]
+  },
+  "Pricing": {
+    "eyebrow": "MODULAR PRICING",
+    "title": "Pricing based on the modules your society activates.",
+    "subtitle": "Start with core plot & voucher management and enable Bank Collection, Refunds, Commissions, Payroll, Petty Cash, Loans, or Investments as you grow.",
+    "ctaButton": "Request module quote",
+    "plans": [
+      {
+        "name": "Core Ledger",
+        "price": "Module-Based",
+        "period": "activate what you need",
+        "capacity": "Core Modules",
+        "summary": "For societies starting with central plot inventory, bookings, vouchers, and buyer portal.",
+        "highlights": [
+          "Definition, Plot Management & Customer Ledger",
+          "Auto-generated consumer numbers & vouchers",
+          "Role-based access control + Customer Portal"
+        ],
+        "featured": false
+      },
+      {
+        "name": "Banking & Operations",
+        "price": "Module-Based",
+        "period": "activate what you need",
+        "capacity": "Core + Banking & Ops",
+        "summary": "Adds automated bank voucher clearing, one-step refunds, dealer commissions, and payroll.",
+        "highlights": [
+          "Direct bank payment collection & reconciliation",
+          "Booking cancellations, deductions & refund payouts",
+          "CNIC-unique dealer commissions & employee salaries"
+        ],
+        "featured": true
+      },
+      {
+        "name": "Full Society Suite",
+        "price": "Module-Based",
+        "period": "activate what you need",
+        "capacity": "All 14 Modules",
+        "summary": "Complete treasury and multi-scheme control across Homes and City projects under one roof.",
+        "highlights": [
+          "Petty cash with receipt photos, loans & land investments",
+          "All 14 management & audit reports (PDF + Screen)",
+          "Isolated society workspace, branding & onboarding"
+        ],
+        "featured": false
+      }
+    ]
+  },
+  "Faq": {
+    "eyebrow": "FREQUENT QUESTIONS",
+    "title": "Clear answers for society owners.",
+    "subtitle": "Every rule in Plotly follows ground reality in Pakistani housing schemes—installment recovery, bank slips, cancellations, dealer CNIC records, and separate society isolation.",
+    "ctaButton": "Ask our team",
+    "items": [
+      {
+        "question": "How does Plotly prevent double-booking and fake payment claims?",
+        "answer": "Every plot number is locked as unique inside its block and marks as Booked immediately upon sale. Payments are counted as Paid only after bank confirmation via the voucher consumer number; unconfirmed vouchers stay clearly labeled Awaiting so collection totals are never overstated."
+      },
+      {
+        "question": "Can one Plotly installation manage multiple housing schemes?",
+        "answer": "Yes. Projects, blocks, plot sizes, charge types (Development Charges, Transfer Fee, Possession Charges), and expense types are all configurable. One housing developer can run a Homes scheme, a City scheme, and commercial blocks in one isolated workspace."
+      },
+      {
+        "question": "How do plot buyers check their installments without calling the office?",
+        "answer": "When you register a buyer, Plotly creates their Customer Portal login tied to their registered phone number. Buyers sign in to view their own plots, due installments, extra charges, and print official vouchers or full plot statements as PDFs."
+      },
+      {
+        "question": "What happens when a customer cancels a booking and requests a refund?",
+        "answer": "From the booking screen, the admin records any deduction and reason in one step. Plotly calculates confirmed money paid, marks the booking and its installments as Returned without erasing historical collection reports, releases the plot back to available inventory, and tracks refund payouts in parts."
+      },
+      {
+        "question": "Does Plotly track dealer commissions, staff salaries, and petty cash too?",
+        "answer": "Yes. Dealers are deduplicated by CNIC, staff salaries support dated pay revisions, and petty cash entries attach receipt photos that appear directly in printable PDFs—alongside society loans and land purchase investments in one Cash Flow report."
+      },
+      {
+        "question": "Is bank integration mandatory for smaller societies?",
+        "answer": "No. Bank collection can be switched on or off per housing society. Societies that start with manual bank deposits or cash counters can issue Plotly receipts and turn on direct bank voucher lookup whenever ready."
+      }
+    ]
+  },
+  "Footer": {
+    "tagline": "Every plot. Every rupee. Accounted for.",
+    "headline": "Every plot. Every rupee. Accounted for.",
+    "formEyebrow": "30-Second Walkthrough Request",
+    "formPrice": "From PKR 8,000/mo",
+    "namePlaceholder": "Your name",
+    "nameLabel": "Your name",
+    "societyPlaceholder": "Society name & city (e.g. Green Valley, Lahore)",
+    "societyLabel": "Society name and city",
+    "phonePlaceholder": "WhatsApp / Phone (e.g. 0300 1234567)",
+    "phoneLabel": "WhatsApp or phone number",
+    "submitButton": "Book 10-min walkthrough",
+    "portalButton": "Open Portal",
+    "sentTitle": "Walkthrough requested",
+    "sentBodyPrefix": "We'll reach out on",
+    "sentBodySuffix": "shortly to schedule your 10-minute demo.",
+    "sendAnother": "Send another request",
+    "errorRequired": "Please fill in this field.",
+    "navHowItWorks": "How It Works",
+    "navModules": "Modules & PDFs",
+    "navLedger": "Ledger Preview",
+    "navPricing": "Pricing",
+    "navFaq": "FAQ",
+    "allRightsReserved": "Plotly. All rights reserved. Powered by",
+    "companyName": "Algorithm Solutions & Tech"
+  },
+  "DemoModal": {
+    "closeLabel": "Close modal",
+    "tabPortal": "System Portal",
+    "tabDemo": "Book a Demo",
+    "portalTitle": "Enter the System Portal.",
+    "portalSubtitle": "Each housing society runs in an isolated workspace. Choose your office portal or buyer phone login.",
+    "workspaceCodeLabel": "Society workspace code (optional)",
+    "workspaceCodePlaceholder": "e.g. homes-scheme",
+    "staffPortalTitle": "Society & Staff Portal",
+    "staffPortalSubtitle": "Plots, bookings, vouchers & reports",
+    "customerPortalTitle": "Customer Portal",
+    "customerPortalSubtitle": "Buyer phone login for statements",
+    "setupPrompt": "Need an installation for your society?",
+    "requestSetup": "Request setup",
+    "demoTitle": "Book a 10-min walkthrough.",
+    "demoSubtitle": "See a live demo for your society and get module-based pricing for the features you activate.",
+    "societyNameLabel": "Housing society or developer name",
+    "societyNamePlaceholder": "e.g. Margalla Homes Scheme",
+    "phoneLabel": "Phone / WhatsApp",
+    "phonePlaceholder": "0300 1234567",
+    "totalPlotsLabel": "Total plots",
+    "plotOptions": [
+      "Under 250 plots",
+      "250 – 1,000 plots",
+      "1,000 – 5,000 plots",
+      "5,000+ plots across schemes"
+    ],
+    "submitDemo": "Request live demo",
+    "footerNote": "Isolated workspace setup · Optional bank collection sync",
+    "successTitle": "Demo request recorded.",
+    "successBodyPrefix": "We prepared a sample setup note for",
+    "successBodyFallback": "your society",
+    "successBodySuffix": "Our team reaches out on",
+    "backButton": "Back to Plotly"
+  },
+  "WhatsApp": {
+    "ariaLabel": "Chat on WhatsApp",
+    "label": "WhatsApp",
+    "prefill": "Assalam-o-Alaikum, I want to book a 10-min Plotly walkthrough and get pricing for our housing society."
+  },
+  "Social": {
+    "followUs": "Follow us",
+    "ariaLabel": "Plotly on {network}"
+  }
+}
