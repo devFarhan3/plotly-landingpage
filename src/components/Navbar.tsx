@@ -11,6 +11,8 @@ interface NavbarProps {
   onBookDemo: () => void;
 }
 
+const SYSTEM_PORTAL_URL = process.env.NEXT_PUBLIC_PORTAL_URL || "https://portal.plotly.pk";
+
 export function Navbar({ onOpenPortal, onBookDemo }: NavbarProps) {
   const t = useTranslations("Navbar");
   const [compact, setCompact] = useState(false);
@@ -120,9 +122,10 @@ export function Navbar({ onOpenPortal, onBookDemo }: NavbarProps) {
           <div className="flex items-center gap-2 sm:gap-2.5 shrink-0">
             <LanguageSwitcher variant="light" className="hidden sm:inline-flex" />
 
-            <button
-              type="button"
-              onClick={onOpenPortal}
+            <a
+              href={SYSTEM_PORTAL_URL}
+              target="_blank"
+              rel="noopener noreferrer"
               className="group inline-flex items-center gap-2 rounded-full bg-accent hover:bg-accent/90 text-brand-900 ps-3.5 sm:ps-4 pe-1.5 py-1.5 text-[13px] sm:text-[14px] font-semibold transition-all duration-200 shadow-[0_2px_10px_rgba(255,122,26,0.28)] cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-500"
             >
               <span className="relative overflow-hidden h-5 leading-5 whitespace-nowrap">
@@ -139,7 +142,7 @@ export function Navbar({ onOpenPortal, onBookDemo }: NavbarProps) {
               <span className="flex h-7 w-7 sm:h-8 sm:w-8 items-center justify-center rounded-full bg-brand-900 text-bg transition-transform duration-300 group-hover:translate-x-0.5 rtl:group-hover:-translate-x-0.5 group-hover:-translate-y-0.5">
                 <ArrowUpRight className="h-4 w-4 rtl:-scale-x-100" />
               </span>
-            </button>
+            </a>
 
             <button
               type="button"
@@ -175,17 +178,16 @@ export function Navbar({ onOpenPortal, onBookDemo }: NavbarProps) {
               ))}
             </nav>
             <div className="mt-4 grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-              <button
-                type="button"
-                onClick={() => {
-                  setDrawerOpen(false);
-                  onOpenPortal();
-                }}
+              <a
+                href={SYSTEM_PORTAL_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                onClick={() => setDrawerOpen(false)}
                 className="w-full flex items-center justify-between rounded-2xl bg-accent px-4 py-3 text-[13px] font-semibold uppercase tracking-[0.06em] text-brand-900 hover:bg-accent/90 transition-colors cursor-pointer"
               >
                 <span>{t("openSystemPortal")}</span>
                 <ArrowUpRight className="h-4 w-4 rtl:-scale-x-100" />
-              </button>
+              </a>
               <button
                 type="button"
                 onClick={() => {
