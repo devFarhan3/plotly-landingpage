@@ -585,5 +585,25 @@
   "Social": {
     "followUs": "Follow us",
     "ariaLabel": "Plotly on {network}"
+  },
+  "Testimonials": {
+    "eyebrow": "CUSTOMER EXPERIENCES",
+    "heading": "Built to Make Housing Society Management Simpler.",
+    "supporting": "Plotly brings plots, customers, payments and financial operations together, helping society teams manage their daily work with greater visibility and control.",
+    "verifiedLabel": "Verified Customer",
+    "capabilities": [
+      {
+        "title": "Accurate Financial Records",
+        "description": "Keep plot, customer and payment records centralized. Count payments as paid only after bank confirmation."
+      },
+      {
+        "title": "Complete Operational Visibility",
+        "description": "Manage plot inventory, bookings, installments, refunds, commissions, expenses and financial reports in one platform."
+      },
+      {
+        "title": "Customer Transparency",
+        "description": "Give buyers access to their own plot details, installments, charges, receipts and statements through a dedicated customer portal."
+      }
+    ]
   }
 }

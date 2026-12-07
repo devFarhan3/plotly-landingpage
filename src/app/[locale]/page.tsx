@@ -23,6 +23,7 @@ import { ScrollWorldSection } from "@/components/ScrollWorldSection";
 import { InteractiveLedgerPreview } from "@/components/InteractiveLedgerPreview";
 import { PlotInventoryComparison } from "@/components/PlotInventoryComparison";
 import { ModulesInteractiveIndex } from "@/components/ModulesInteractiveIndex";
+import { TestimonialsSection } from "@/components/TestimonialsSection";
 import { DemoModal, type ModalMode } from "@/components/DemoModal";
 import { WhatsAppFloat } from "@/components/WhatsAppFloat";
 import { JsonLd } from "@/components/JsonLd";
@@ -663,6 +664,11 @@ export default function HomePage() {
             </div>
           </div>
         </section>
+
+        {/* ============================================================
+            TESTIMONIALS / TRUST CAPABILITIES
+           ============================================================ */}
+        <TestimonialsSection />
 
         {/* ============================================================
             PRICING
