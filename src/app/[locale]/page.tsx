@@ -820,7 +820,7 @@ export default function HomePage() {
         <div className="relative z-10 mx-auto max-w-[1360px] px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-end border-b border-bg/15 pb-14">
             <div className="lg:col-span-7">
-              <Logo variant="dark" showTagline size="lg" />
+              <Logo variant="dark" showTagline taglineText={tFooter("tagline")} size="lg" />
               <h2 className="font-display-h2 mt-8 text-[36px] sm:text-[52px] text-bg">
                 {tFooter("headline")}
               </h2>

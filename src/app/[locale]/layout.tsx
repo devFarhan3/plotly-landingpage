@@ -137,7 +137,7 @@ export default async function LocaleLayout({
   }
 
   setRequestLocale(locale);
-  const messages = await getMessages();
+  const messages = await getMessages({ locale });
   const dir = locale === "ur" ? "rtl" : "ltr";
 
   return (
@@ -147,7 +147,7 @@ export default async function LocaleLayout({
       className={`${bricolage.variable} ${geist.variable} ${notoUrdu.variable}`}
     >
       <body className="antialiased selection:bg-accent/35 selection:text-brand-900">
-        <NextIntlClientProvider messages={messages}>
+        <NextIntlClientProvider key={locale} locale={locale} messages={messages}>
           <LenisProvider>{children}</LenisProvider>
         </NextIntlClientProvider>
       </body>

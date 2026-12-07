@@ -29,6 +29,7 @@ export function LogoMark({ variant = "light", className = "h-7 w-auto shrink-0" 
 interface LogoProps {
   variant?: "light" | "dark";
   showTagline?: boolean;
+  taglineText?: string;
   size?: "sm" | "md" | "lg";
   className?: string;
 }
@@ -36,6 +37,7 @@ interface LogoProps {
 export function Logo({
   variant = "light",
   showTagline = false,
+  taglineText = "Every plot. Every rupee. Accounted for.",
   size = "md",
   className = "",
 }: LogoProps) {
@@ -60,7 +62,7 @@ export function Logo({
         </span>
         {showTagline && (
           <span className={`mt-1 text-[11px] font-medium tracking-[-0.01em] ${taglineColor}`}>
-            Every plot. Every rupee. Accounted for.
+            {taglineText}
           </span>
         )}
       </span>

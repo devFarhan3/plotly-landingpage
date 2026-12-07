@@ -60,6 +60,7 @@ export function PlotInventoryComparison({ onBookDemo }: PlotInventoryComparisonP
 
   const oldWayItems = t.raw("oldWayItems") as string[];
   const plotlyWayItems = t.raw("plotlyWayItems") as string[];
+  const plotDetails = t.raw("plotDetails") as Record<string, { size: string; note: string }>;
 
   const visiblePlots =
     filter === "All" ? BLOCK_C_PLOTS : BLOCK_C_PLOTS.filter((p) => p.status === filter);
@@ -176,7 +177,7 @@ export function PlotInventoryComparison({ onBookDemo }: PlotInventoryComparisonP
                   {t("plotPrefix")} <bdi dir="ltr">{selectedPlot.id}</bdi>
                 </div>
                 <div className="text-[13px] text-on-dark-muted">
-                  <bdi dir="ltr">{selectedPlot.size}</bdi>
+                  <bdi dir="ltr">{plotDetails[selectedPlot.id]?.size ?? selectedPlot.size}</bdi>
                 </div>
               </div>
 
@@ -202,7 +203,7 @@ export function PlotInventoryComparison({ onBookDemo }: PlotInventoryComparisonP
               </div>
 
               <p className="mt-4 text-[13px] text-on-dark-muted leading-relaxed">
-                {selectedPlot.note}
+                {plotDetails[selectedPlot.id]?.note ?? selectedPlot.note}
               </p>
             </div>
 

@@ -351,7 +351,25 @@
       "Auto-generated consumer numbers reconcile every rupee cleanly",
       "One live plot file shared across Owner, Accounts, and Dealers",
       "Buyers check their own Paid & Awaiting ledger via phone login"
-    ]
+    ],
+    "plotDetails": {
+      "C-01": { "size": "10 Marla · Corner", "note": "All 12 installments bank-confirmed" },
+      "C-02": { "size": "10 Marla", "note": "Possession ready · No dues" },
+      "C-03": { "size": "10 Marla", "note": "Installment #9 voucher issued" },
+      "C-04": { "size": "10 Marla", "note": "Open for booking · Ready file" },
+      "C-05": { "size": "7 Marla", "note": "Bank confirmed via HBL" },
+      "C-06": { "size": "7 Marla", "note": "Development charge slip due" },
+      "C-07": { "size": "7 Marla", "note": "Token received · Dealer hold" },
+      "C-08": { "size": "7 Marla · Park", "note": "Park-facing premium settled" },
+      "C-09": { "size": "5 Marla", "note": "Open for booking · Ready file" },
+      "C-10": { "size": "5 Marla", "note": "Full payment settled" },
+      "C-11": { "size": "5 Marla", "note": "Monthly voucher awaiting bank" },
+      "C-12": { "size": "5 Marla", "note": "Bank confirmed · Receipt issued" },
+      "C-13": { "size": "10 Marla", "note": "Down payment voucher active" },
+      "C-14": { "size": "10 Marla · Corner", "note": "Bank confirmed · Consumer 9042-408912" },
+      "C-15": { "size": "10 Marla", "note": "Open for booking · Ready file" },
+      "C-16": { "size": "10 Marla", "note": "Possession fee voucher issued" }
+    }
   },
   "Modules": {
     "eyebrow": "COMPLETE SOCIETY PLATFORM",
