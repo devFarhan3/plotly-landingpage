@@ -382,7 +382,7 @@ export default function HomePage() {
                   className="pointer-events-none absolute inset-0 transition-opacity duration-300"
                   style={{
                     opacity: spot.active ? 1 : 0,
-                    background: `radial-gradient(240px circle at ${spot.x}% ${spot.y}%, rgba(255, 122, 26, 0.24), rgba(79, 63, 224, 0.14) 45%, transparent 72%)`,
+                    background: `radial-gradient(240px circle at ${spot.x}% ${spot.y}%, rgba(255, 122, 26, 0.24), rgba(14, 90, 158, 0.16) 45%, transparent 72%)`,
                   }}
                 />
                 <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-brand-900/90 via-brand-900/55 to-brand-900/45" />

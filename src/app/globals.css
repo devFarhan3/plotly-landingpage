@@ -1,24 +1,24 @@
 @import "tailwindcss";
 
 :root {
-  --brand-900: #1B1553;
-  --brand-700: #3B2FB5;
-  --brand-500: #4F3FE0;
-  --brand-300: #A79BFF;
+  --brand-900: #02294A;
+  --brand-700: #0A3F6E;
+  --brand-500: #0E5A9E;
+  --brand-300: #8AC4FF;
   --accent: #FF7A1A;
-  --bg: #F5F3FF;
-  --text: #14102E;
-  --muted: #54507A;
-  --line: #DDD8F5;
-  --on-dark-muted: #CBC6F2;
+  --bg: #F4F7FB;
+  --text: #061A2E;
+  --muted: #3E566E;
+  --line: #D2DFEC;
+  --on-dark-muted: #C2DDF7;
 
   /* Status Chips */
-  --paid-fg: #3B2FB5;
-  --paid-bg: #E6E2FF;
+  --paid-fg: #0A3F6E;
+  --paid-bg: #DCEBFA;
   --awaiting-fg: #8A3A00;
   --awaiting-bg: #FFE9D6;
-  --returned-fg: #54507A;
-  --returned-bg: #ECEAF5;
+  --returned-fg: #3E566E;
+  --returned-bg: #E8EFF6;
   --failed-fg: #B3261E;
   --failed-bg: #FDE8E6;
 }

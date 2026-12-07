@@ -18,8 +18,8 @@ export default function OpenGraphImage() {
           flexDirection: "column",
           justifyContent: "space-between",
           padding: "64px 72px",
-          background: "#1B1553",
-          color: "#F5F3FF",
+          background: "#02294A",
+          color: "#F4F7FB",
         }}
       >
         <div style={{ display: "flex", alignItems: "center", gap: "18px" }}>
@@ -54,7 +54,7 @@ export default function OpenGraphImage() {
           >
             Know what is paid. Chase what is not.
           </div>
-          <div style={{ fontSize: "26px", color: "#CBC6F2", lineHeight: 1.4 }}>
+          <div style={{ fontSize: "26px", color: "#C2DDF7", lineHeight: 1.4 }}>
             Plot &amp; Housing Society Software for Pakistan · Bank-confirmed vouchers, zero double bookings, and 14 audit PDFs.
           </div>
         </div>
@@ -63,7 +63,7 @@ export default function OpenGraphImage() {
           <div
             style={{
               background: "#FF7A1A",
-              color: "#1B1553",
+              color: "#02294A",
               fontSize: "22px",
               fontWeight: 600,
               padding: "12px 26px",

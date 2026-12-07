@@ -88,10 +88,10 @@ export function Navbar({ onOpenPortal, onBookDemo }: NavbarProps) {
         }`}
       >
         <div
-          className={`pointer-events-auto flex items-center justify-between gap-3 transition-all duration-500 ease-[cubic-bezier(0.24,0,0.14,1)] border ${
+          className={`pointer-events-auto flex items-center justify-between gap-2 sm:gap-3 min-w-0 transition-all duration-500 ease-[cubic-bezier(0.24,0,0.14,1)] border ${
             compact
-              ? "rounded-full bg-white/90 backdrop-blur-xl border-line shadow-[0_14px_40px_rgba(27,21,83,0.14)] px-3.5 sm:px-5 h-[56px]"
-              : "rounded-full bg-white/95 backdrop-blur-md border-line shadow-[0_4px_20px_rgba(27,21,83,0.06)] px-4 sm:px-6 h-16"
+              ? "rounded-full bg-white/90 backdrop-blur-xl border-line shadow-[0_14px_40px_rgba(2,41,74,0.14)] px-3 sm:px-5 h-14"
+              : "rounded-full bg-white/95 backdrop-blur-md border-line shadow-[0_4px_20px_rgba(2,41,74,0.06)] px-3 sm:px-6 h-14 sm:h-16"
           }`}
         >
           {/* Start: Plotly Logo */}
@@ -118,15 +118,15 @@ export function Navbar({ onOpenPortal, onBookDemo }: NavbarProps) {
             ))}
           </nav>
 
-          {/* End: Segmented Language Switcher + Primary CTA + Mobile/Tablet Drawer Toggle */}
-          <div className="flex items-center gap-2 sm:gap-2.5 shrink-0">
-            <LanguageSwitcher variant="light" className="hidden sm:inline-flex" />
+          {/* End: Segmented Language Switcher (md+) + Primary CTA + Mobile/Tablet Drawer Toggle */}
+          <div className="flex items-center gap-1.5 sm:gap-2.5 min-w-0 shrink-0">
+            <LanguageSwitcher variant="light" className="hidden md:inline-flex" />
 
             <a
               href={SYSTEM_PORTAL_URL}
               target="_blank"
               rel="noopener noreferrer"
-              className="group inline-flex items-center gap-2 rounded-full bg-accent hover:bg-accent/90 text-brand-900 ps-3.5 sm:ps-4 pe-1.5 py-1.5 text-[13px] sm:text-[14px] font-semibold transition-all duration-200 shadow-[0_2px_10px_rgba(255,122,26,0.28)] cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-500"
+              className="group inline-flex items-center gap-1.5 sm:gap-2 rounded-full bg-accent hover:bg-accent/90 text-brand-900 px-3 min-[400px]:ps-3.5 min-[400px]:pe-1.5 py-1.5 text-[12px] sm:text-[14px] font-semibold transition-all duration-200 shadow-[0_2px_10px_rgba(255,122,26,0.28)] cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-500"
             >
               <span className="relative overflow-hidden h-5 leading-5 whitespace-nowrap">
                 <span className="block transition-transform duration-500 ease-[cubic-bezier(0.24,0,0.14,1)] group-hover:-translate-y-full">
@@ -139,7 +139,7 @@ export function Navbar({ onOpenPortal, onBookDemo }: NavbarProps) {
                   {t("systemPortal")}
                 </span>
               </span>
-              <span className="flex h-7 w-7 sm:h-8 sm:w-8 items-center justify-center rounded-full bg-brand-900 text-bg transition-transform duration-300 group-hover:translate-x-0.5 rtl:group-hover:-translate-x-0.5 group-hover:-translate-y-0.5">
+              <span className="hidden min-[400px]:flex h-7 w-7 sm:h-8 sm:w-8 items-center justify-center rounded-full bg-brand-900 text-bg transition-transform duration-300 group-hover:translate-x-0.5 rtl:group-hover:-translate-x-0.5 group-hover:-translate-y-0.5">
                 <ArrowUpRight className="h-4 w-4 rtl:-scale-x-100" />
               </span>
             </a>
@@ -149,7 +149,7 @@ export function Navbar({ onOpenPortal, onBookDemo }: NavbarProps) {
               onClick={() => setDrawerOpen((prev) => !prev)}
               aria-expanded={drawerOpen}
               aria-label={drawerOpen ? t("closeMenu") : t("openMenu")}
-              className="lg:hidden flex h-9 w-9 items-center justify-center rounded-full border border-line bg-bg text-brand-900 hover:bg-white transition-colors cursor-pointer"
+              className="lg:hidden flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-line bg-bg text-brand-900 hover:bg-white transition-colors cursor-pointer"
             >
               {drawerOpen ? <X className="h-4 w-4" /> : <Menu className="h-4 w-4" />}
             </button>

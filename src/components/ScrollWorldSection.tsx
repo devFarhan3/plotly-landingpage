@@ -240,7 +240,7 @@ export function ScrollWorldSection() {
             background:
               activeMedia.accent === "#FF7A1A"
                 ? "radial-gradient(circle at 68% 44%, rgba(255,122,26,0.14), transparent 58%)"
-                : "radial-gradient(circle at 68% 44%, rgba(79,63,224,0.12), transparent 58%)",
+                : "radial-gradient(circle at 68% 44%, rgba(14,90,158,0.14), transparent 58%)",
           }}
         />
 

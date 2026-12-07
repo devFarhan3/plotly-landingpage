@@ -8,8 +8,8 @@ export default function manifest(): MetadataRoute.Manifest {
       "Every plot. Every rupee. Accounted for. Track plots, bookings, installments, bank-confirmed vouchers, refunds, and buyer portals.",
     start_url: "/",
     display: "standalone",
-    background_color: "#F5F3FF",
-    theme_color: "#1B1553",
+    background_color: "#F4F7FB",
+    theme_color: "#02294A",
     icons: [
       {
         src: "/icon.svg",

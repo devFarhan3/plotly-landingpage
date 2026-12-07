@@ -6,7 +6,7 @@ interface LogoMarkProps {
 }
 
 export function LogoMark({ variant = "light", className = "h-7 w-auto shrink-0" }: LogoMarkProps) {
-  const cellFill = variant === "dark" ? "#F5F3FF" : "#4F3FE0";
+  const cellFill = variant === "dark" ? "#F4F7FB" : "#0E5A9E";
 
   return (
     <svg
