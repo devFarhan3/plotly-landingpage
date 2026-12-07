@@ -3,7 +3,7 @@
 import React, { useEffect, useRef, useState } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
-import { ArrowRight, FileText } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import { useLocale, useTranslations } from "next-intl";
 
 gsap.registerPlugin(ScrollTrigger);
@@ -34,9 +34,9 @@ export function ModulesInteractiveIndex({ onBookDemo }: { onBookDemo: () => void
   const isRTL = locale === "ur";
   const t = useTranslations("Modules");
   const coreModules = t.raw("items") as ModuleItem[];
-  const reportCatalog = t.raw("reports") as ReportItem[];
 
   const sectionRef = useRef<HTMLDivElement>(null);
+  const listRef = useRef<HTMLDivElement>(null);
   const floatCardRef = useRef<HTMLDivElement>(null);
   const [hoveredIdx, setHoveredIdx] = useState<number | null>(null);
   const lastX = useRef(0);
@@ -81,6 +81,12 @@ export function ModulesInteractiveIndex({ onBookDemo }: { onBookDemo: () => void
     return () => ctx.revert();
   }, [isRTL]);
 
+  useEffect(() => {
+    const onScroll = () => setHoveredIdx(null);
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
+
   const handleMouseMove = (e: React.MouseEvent<HTMLDivElement>) => {
     if (!sectionRef.current || !xTo.current || !yTo.current || !rotTo.current) return;
     const rect = sectionRef.current.getBoundingClientRect();
@@ -100,8 +106,6 @@ export function ModulesInteractiveIndex({ onBookDemo }: { onBookDemo: () => void
     <section
       id="modules"
       ref={sectionRef}
-      onMouseMove={handleMouseMove}
-      onMouseLeave={() => setHoveredIdx(null)}
       className="relative py-24 sm:py-32 bg-bg border-t border-line overflow-hidden"
     >
       {/* Floating Cursor-Tracking Preview Card (Desktop) */}
@@ -160,7 +164,12 @@ export function ModulesInteractiveIndex({ onBookDemo }: { onBookDemo: () => void
         </div>
 
         {/* Interactive Horizontal Index Rows */}
-        <div className="relative">
+        <div
+          ref={listRef}
+          onMouseMove={handleMouseMove}
+          onMouseLeave={() => setHoveredIdx(null)}
+          className="relative"
+        >
           {coreModules.map((mod, idx) => {
             const active = hoveredIdx === idx;
             return (
@@ -211,47 +220,6 @@ export function ModulesInteractiveIndex({ onBookDemo }: { onBookDemo: () => void
             );
           })}
           <div className="mod-row-line h-px bg-line" />
-        </div>
-
-        {/* 14 Audit-Ready PDF Reports Bento Strip */}
-        <div className="mt-20 rounded-[28px] border border-line bg-white p-6 sm:p-10">
-          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 border-b border-line pb-6">
-            <div>
-              <p className="text-[13px] font-semibold uppercase tracking-[0.1em] text-brand-500">
-                {t("reportsEyebrow")}
-              </p>
-              <h3 className="font-display-h2 mt-2 text-[28px] sm:text-[34px] text-brand-900">
-                {t("reportsTitle")}
-              </h3>
-            </div>
-            <p className="text-[15px] text-muted max-w-md">
-              {t("reportsSubtitle")}
-            </p>
-          </div>
-
-          <div className="mt-6 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-4">
-            {reportCatalog.map((rep) => (
-              <div
-                key={rep.name}
-                className="rounded-2xl border border-line bg-bg/60 p-4 hover:bg-bg transition-colors flex flex-col justify-between"
-              >
-                <div>
-                  <div className="flex items-center justify-between gap-2">
-                    <FileText className="h-4 w-4 text-brand-500" />
-                    <span className="rounded-full bg-paid-bg px-2 py-0.5 text-[11px] font-semibold text-paid-fg">
-                      {rep.output}
-                    </span>
-                  </div>
-                  <h4 className="mt-3 text-[15px] font-semibold text-brand-900 leading-snug">
-                    {rep.name}
-                  </h4>
-                  <p className="mt-1.5 text-[13px] text-muted leading-relaxed">
-                    {rep.scope}
-                  </p>
-                </div>
-              </div>
-            ))}
-          </div>
         </div>
       </div>
     </section>
