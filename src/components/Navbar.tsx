@@ -118,9 +118,11 @@ export function Navbar({ onOpenPortal, onBookDemo }: NavbarProps) {
             ))}
           </nav>
 
-          {/* End: Segmented Language Switcher (md+) + Primary CTA + Mobile/Tablet Drawer Toggle */}
+          {/* End: Segmented Language Switcher (lg+ desktop only; mobile/tablet uses drawer) + Primary CTA + Toggle */}
           <div className="flex items-center gap-1.5 sm:gap-2.5 min-w-0 shrink-0">
-            <LanguageSwitcher variant="light" className="hidden md:inline-flex" />
+            <div className="hidden lg:block">
+              <LanguageSwitcher variant="light" />
+            </div>
 
             <a
               href={SYSTEM_PORTAL_URL}
