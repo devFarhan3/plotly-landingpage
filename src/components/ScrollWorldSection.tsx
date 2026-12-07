@@ -44,8 +44,11 @@ export function ScrollWorldSection() {
 
   const containerRef = useRef<HTMLDivElement>(null);
   const stageRef = useRef<HTMLDivElement>(null);
+  const progressRailRef = useRef<HTMLDivElement>(null);
+  const progressBarRef = useRef<HTMLDivElement>(null);
+  const progressTextRef = useRef<HTMLSpanElement>(null);
+  const activeIndexRef = useRef(0);
   const [activeIndex, setActiveIndex] = useState(0);
-  const [progress, setProgress] = useState(0);
   const [reducedMotion, setReducedMotion] = useState(false);
 
   useEffect(() => {
@@ -65,11 +68,7 @@ export function ScrollWorldSection() {
       panels.forEach((panel, i) => {
         gsap.set(panel, {
           autoAlpha: i === 0 ? 1 : 0,
-          scale: i === 0 ? 1 : 0.9,
-          clipPath:
-            i === 0
-              ? "inset(0% 0% 0% 0% round 20px)"
-              : "inset(8% 8% 8% 8% round 28px)",
+          scale: i === 0 ? 1 : 0.94,
           transformOrigin: "center center",
         });
       });
@@ -77,7 +76,7 @@ export function ScrollWorldSection() {
       copyCards.forEach((card, i) => {
         gsap.set(card, {
           autoAlpha: i === 0 ? 1 : 0,
-          y: i === 0 ? 0 : 28,
+          y: i === 0 ? 0 : 20,
         });
       });
 
@@ -86,14 +85,23 @@ export function ScrollWorldSection() {
           trigger: container,
           start: "top top",
           end: "bottom bottom",
-          scrub: 0.95,
-          pin: stageRef.current,
-          pinSpacing: false,
-          anticipatePin: 1,
+          scrub: 0.65,
           onUpdate: (self) => {
-            setProgress(self.progress);
+            const pct = Math.round(self.progress * 100);
+            if (progressRailRef.current) {
+              progressRailRef.current.style.height = `${pct}%`;
+            }
+            if (progressBarRef.current) {
+              progressBarRef.current.style.width = `${Math.max(8, pct)}%`;
+            }
+            if (progressTextRef.current) {
+              progressTextRef.current.textContent = `${pct}%`;
+            }
             const idx = Math.min(total - 1, Math.floor(self.progress * total));
-            setActiveIndex(idx);
+            if (idx !== activeIndexRef.current) {
+              activeIndexRef.current = idx;
+              setActiveIndex(idx);
+            }
           },
         },
       });
@@ -101,7 +109,7 @@ export function ScrollWorldSection() {
       if (calloutDots.length) {
         tl.fromTo(
           calloutDots,
-          { scale: 0.8, opacity: 0 },
+          { scale: 0.85, opacity: 0 },
           { scale: 1, opacity: 1, stagger: 0.06, duration: 0.25, ease: "power2.out" },
           0.05
         );
@@ -114,8 +122,8 @@ export function ScrollWorldSection() {
         if (img) {
           tl.fromTo(
             img,
-            { scale: 1.0, yPercent: 0 },
-            { scale: 1.14, yPercent: -2.2, duration: 0.88, ease: "none" },
+            { scale: 1.0 },
+            { scale: 1.08, duration: 0.88, ease: "none" },
             startPos
           );
         }
@@ -129,7 +137,7 @@ export function ScrollWorldSection() {
             panel,
             {
               autoAlpha: 0,
-              scale: 1.07,
+              scale: 1.04,
               duration: 0.32,
               ease: "power1.inOut",
             },
@@ -140,7 +148,6 @@ export function ScrollWorldSection() {
               {
                 autoAlpha: 1,
                 scale: 1,
-                clipPath: "inset(0% 0% 0% 0% round 20px)",
                 duration: 0.38,
                 ease: "power2.out",
               },
@@ -258,7 +265,7 @@ export function ScrollWorldSection() {
           <div className="hidden sm:flex items-center gap-2 rounded-full border border-line bg-white/92 backdrop-blur-sm px-4 py-1.5 text-[12px] font-medium text-muted">
             <Layers className="h-3.5 w-3.5 text-brand-700" />
             <span className="tabular-nums">
-              {t("flight")} <bdi dir="ltr">{Math.round(progress * 100)}%</bdi>
+              {t("flight")} <bdi ref={progressTextRef} dir="ltr">0%</bdi>
             </span>
           </div>
         </div>
@@ -389,8 +396,9 @@ export function ScrollWorldSection() {
             <div className="hidden xl:flex flex-col items-center justify-between h-64 py-2">
               <div className="relative h-full w-[2px] bg-line rounded-full">
                 <div
-                  className="absolute top-0 start-0 w-full bg-accent rounded-full transition-all duration-150"
-                  style={{ height: `${Math.round(progress * 100)}%` }}
+                  ref={progressRailRef}
+                  className="absolute top-0 start-0 w-full bg-accent rounded-full"
+                  style={{ height: "0%" }}
                 />
                 {chapters.map((ch, idx) => {
                   const pct = (idx / Math.max(1, chapters.length - 1)) * 100;
@@ -448,8 +456,9 @@ export function ScrollWorldSection() {
             <div className="hidden md:flex items-center gap-3 text-[12px] font-medium text-muted">
               <div className="w-28 h-1.5 rounded-full bg-returned-bg overflow-hidden">
                 <div
-                  className="h-full bg-brand-500 transition-all duration-150"
-                  style={{ width: `${Math.max(8, Math.round(progress * 100))}%` }}
+                  ref={progressBarRef}
+                  className="h-full bg-brand-500"
+                  style={{ width: "8%" }}
                 />
               </div>
               <span className="inline-flex items-center gap-1">

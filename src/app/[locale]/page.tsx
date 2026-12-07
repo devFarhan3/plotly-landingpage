@@ -147,18 +147,17 @@ export default function HomePage() {
       if (words.length) {
         gsap.fromTo(
           words,
-          { opacity: 0.14, y: 12, filter: "blur(5px)" },
+          { opacity: 0.2, y: 10 },
           {
             opacity: 1,
             y: 0,
-            filter: "blur(0px)",
-            stagger: 0.04,
+            stagger: 0.035,
             ease: "power2.out",
             scrollTrigger: {
               trigger: "#overview",
               start: "top 78%",
               end: "center 52%",
-              scrub: 0.6,
+              scrub: 0.5,
             },
           }
         );
