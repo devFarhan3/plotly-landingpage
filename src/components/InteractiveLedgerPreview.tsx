@@ -71,7 +71,7 @@ export function InteractiveLedgerPreview() {
           </p>
         </div>
 
-        <div className="inline-flex flex-wrap rounded-full bg-brand-900 p-1 border border-bg/15 gap-0.5">
+        <div className="grid grid-cols-2 sm:inline-flex sm:flex-wrap w-full sm:w-auto rounded-2xl sm:rounded-full bg-brand-900 p-1.5 sm:p-1 border border-bg/15 gap-1 sm:gap-0.5">
           {[
             { id: "overview", label: t("tabs.overview") },
             { id: "bookings", label: t("tabs.bookings") },
@@ -82,7 +82,7 @@ export function InteractiveLedgerPreview() {
               key={item.id}
               type="button"
               onClick={() => setTab(item.id as TabMode)}
-              className={`rounded-full px-3.5 py-1.5 text-[12px] sm:text-[13px] font-medium transition-colors cursor-pointer ${
+              className={`rounded-xl sm:rounded-full px-3 sm:px-3.5 py-2 sm:py-1.5 text-[12px] sm:text-[13px] font-medium text-center transition-colors cursor-pointer ${
                 tab === item.id
                   ? "bg-accent text-brand-900 font-semibold"
                   : "text-on-dark-muted hover:text-bg"
