@@ -1,8 +1,6 @@
 "use client";
 
 import React from "react";
-import Image from "next/image";
-import { CheckCircle2, Eye, ShieldCheck, UserCheck } from "lucide-react";
 import { useTranslations } from "next-intl";
 
 export interface TestimonialItem {
@@ -11,22 +9,51 @@ export interface TestimonialItem {
   designation: string;
   organization: string;
   quote: string;
-  avatarUrl?: string;
-  verified?: boolean;
+  isSample?: boolean;
 }
 
 /**
- * Genuine customer testimonials will populate here once supplied.
- * Intentionally empty to avoid displaying fabricated reviews.
+ * PLACEHOLDER DATA FOR VISUAL TESTING ONLY:
+ * All sample content below (and in messages/*.json -> Testimonials.items)
+ * is fictional and must be replaced with approved, genuine customer
+ * testimonials before production launch.
  */
-export const TESTIMONIALS: TestimonialItem[] = [];
+export const SAMPLE_TESTIMONIALS: TestimonialItem[] = [
+  {
+    id: "sample-1",
+    name: "Ahmed Raza",
+    designation: "Society Administrator",
+    organization: "Demo Housing Society",
+    quote:
+      "Managing plot bookings and customer records becomes much easier when everything is organized in one place. Plotly gives our team a clearer view of daily operations.",
+    isSample: true,
+  },
+  {
+    id: "sample-2",
+    name: "Usman Malik",
+    designation: "Finance Manager",
+    organization: "Sample Property Developers",
+    quote:
+      "Tracking installments and payment statuses is an important part of our daily work. Having confirmed and awaiting payments separated makes financial records easier to understand.",
+    isSample: true,
+  },
+  {
+    id: "sample-3",
+    name: "Muhammad Hamza",
+    designation: "Operations Manager",
+    organization: "Sample Residential Society",
+    quote:
+      "From plot inventory to customer statements, having these tools together makes society management more organized and gives our team better operational visibility.",
+    isSample: true,
+  },
+];
 
 interface TestimonialCardProps {
   item: TestimonialItem;
-  verifiedLabel: string;
+  sampleLabel: string;
 }
 
-export function TestimonialCard({ item, verifiedLabel }: TestimonialCardProps) {
+export function TestimonialCard({ item, sampleLabel }: TestimonialCardProps) {
   const initials = item.name
     .split(" ")
     .filter(Boolean)
@@ -35,12 +62,14 @@ export function TestimonialCard({ item, verifiedLabel }: TestimonialCardProps) {
     .join("");
 
   return (
-    <article className="group rounded-[24px] border border-line bg-white p-6 sm:p-8 shadow-[0_6px_24px_rgba(2,41,74,0.04)] hover:border-brand-500/45 hover:shadow-[0_14px_36px_rgba(2,41,74,0.08)] transition-all duration-300 flex flex-col justify-between gap-6">
+    <article className="group rounded-[24px] border border-line bg-bg/45 p-6 sm:p-8 shadow-[0_6px_24px_rgba(2,41,74,0.04)] hover:bg-white hover:border-brand-500/45 hover:-translate-y-0.5 hover:shadow-[0_14px_36px_rgba(2,41,74,0.08)] transition-all duration-300 flex flex-col justify-between gap-6">
       <div className="space-y-4">
-        {item.verified && (
-          <span className="inline-flex items-center gap-1.5 rounded-full bg-paid-bg px-3 py-1 text-[11px] font-semibold text-paid-fg">
-            <CheckCircle2 className="h-3.5 w-3.5 text-brand-500" />
-            <span>{verifiedLabel}</span>
+        {item.isSample !== false && (
+          <span
+            dir="ltr"
+            className="inline-flex items-center rounded-full border border-line bg-white px-2.5 py-0.5 text-[10px] font-semibold uppercase tracking-[0.08em] text-muted"
+          >
+            {sampleLabel}
           </span>
         )}
         <blockquote className="text-[16px] text-text leading-[1.65]">
@@ -49,22 +78,12 @@ export function TestimonialCard({ item, verifiedLabel }: TestimonialCardProps) {
       </div>
 
       <div className="border-t border-line pt-4 flex items-center gap-3.5">
-        {item.avatarUrl ? (
-          <Image
-            src={item.avatarUrl}
-            alt={item.name}
-            width={44}
-            height={44}
-            className="h-11 w-11 rounded-full object-cover border border-line shrink-0"
-          />
-        ) : (
-          <div
-            aria-hidden="true"
-            className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-paid-bg text-[13px] font-semibold text-paid-fg border border-line"
-          >
-            {initials}
-          </div>
-        )}
+        <div
+          aria-hidden="true"
+          className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-paid-bg text-[13px] font-semibold text-paid-fg border border-line"
+        >
+          {initials}
+        </div>
         <div className="min-w-0">
           <div className="text-[15px] font-semibold text-brand-900 truncate">
             {item.name}
@@ -78,17 +97,10 @@ export function TestimonialCard({ item, verifiedLabel }: TestimonialCardProps) {
   );
 }
 
-interface CapabilityItem {
-  title: string;
-  description: string;
-}
-
-const CAPABILITY_ICONS = [ShieldCheck, Eye, UserCheck];
-
 export function TestimonialsSection() {
   const t = useTranslations("Testimonials");
-  const capabilities = t.raw("capabilities") as CapabilityItem[];
-  const hasTestimonials = TESTIMONIALS.length > 0;
+  const localizedItems = t.raw("items") as TestimonialItem[] | undefined;
+  const items = localizedItems && localizedItems.length > 0 ? localizedItems : SAMPLE_TESTIMONIALS;
 
   return (
     <section
@@ -116,41 +128,15 @@ export function TestimonialsSection() {
           </div>
         </div>
 
-        {hasTestimonials ? (
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-            {TESTIMONIALS.map((item) => (
-              <TestimonialCard
-                key={item.id}
-                item={item}
-                verifiedLabel={t("verifiedLabel")}
-              />
-            ))}
-          </div>
-        ) : (
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-            {capabilities.map((cap, idx) => {
-              const Icon = CAPABILITY_ICONS[idx] ?? ShieldCheck;
-              return (
-                <article
-                  key={cap.title}
-                  className="group rounded-[24px] border border-line bg-bg/55 p-6 sm:p-8 shadow-[0_6px_24px_rgba(2,41,74,0.03)] hover:bg-white hover:border-brand-500/40 hover:shadow-[0_14px_36px_rgba(2,41,74,0.08)] transition-all duration-300 flex flex-col justify-between gap-5"
-                >
-                  <div>
-                    <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-paid-bg text-brand-500 border border-line group-hover:bg-brand-900 group-hover:text-bg transition-colors duration-300">
-                      <Icon className="h-5 w-5" />
-                    </div>
-                    <h3 className="font-display-h3 mt-5 text-[21px] text-brand-900">
-                      {cap.title}
-                    </h3>
-                    <p className="mt-2.5 text-[15px] text-muted leading-[1.65]">
-                      {cap.description}
-                    </p>
-                  </div>
-                </article>
-              );
-            })}
-          </div>
-        )}
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+          {items.map((item) => (
+            <TestimonialCard
+              key={item.id}
+              item={{ ...item, isSample: true }}
+              sampleLabel={t("sampleBadge")}
+            />
+          ))}
+        </div>
       </div>
     </section>
   );

@@ -588,21 +588,30 @@
   },
   "Testimonials": {
     "eyebrow": "CUSTOMER EXPERIENCES",
-    "heading": "Built to Make Housing Society Management Simpler.",
-    "supporting": "Plotly brings plots, customers, payments and financial operations together, helping society teams manage their daily work with greater visibility and control.",
-    "verifiedLabel": "Verified Customer",
-    "capabilities": [
+    "heading": "What Better Society Management Looks Like",
+    "supporting": "Discover how Plotly helps housing society teams simplify plot management, improve payment visibility and keep daily operations organized.",
+    "sampleBadge": "SAMPLE CONTENT",
+    "items": [
       {
-        "title": "Accurate Financial Records",
-        "description": "Keep plot, customer and payment records centralized. Count payments as paid only after bank confirmation."
+        "id": "sample-1",
+        "name": "Ahmed Raza",
+        "designation": "Society Administrator",
+        "organization": "Demo Housing Society",
+        "quote": "Managing plot bookings and customer records becomes much easier when everything is organized in one place. Plotly gives our team a clearer view of daily operations."
       },
       {
-        "title": "Complete Operational Visibility",
-        "description": "Manage plot inventory, bookings, installments, refunds, commissions, expenses and financial reports in one platform."
+        "id": "sample-2",
+        "name": "Usman Malik",
+        "designation": "Finance Manager",
+        "organization": "Sample Property Developers",
+        "quote": "Tracking installments and payment statuses is an important part of our daily work. Having confirmed and awaiting payments separated makes financial records easier to understand."
       },
       {
-        "title": "Customer Transparency",
-        "description": "Give buyers access to their own plot details, installments, charges, receipts and statements through a dedicated customer portal."
+        "id": "sample-3",
+        "name": "Muhammad Hamza",
+        "designation": "Operations Manager",
+        "organization": "Sample Residential Society",
+        "quote": "From plot inventory to customer statements, having these tools together makes society management more organized and gives our team better operational visibility."
       }
     ]
   }
