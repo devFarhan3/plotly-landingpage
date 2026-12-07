@@ -228,12 +228,12 @@ export default function HomePage() {
   const roleIcons = [Building2, Users, ShieldCheck, FileCheck2];
 
   return (
-    <div ref={pageRef} id="top" className="min-h-screen bg-bg text-text">
+    <div ref={pageRef} id="top" className="min-h-screen bg-bg text-text overflow-x-clip">
       <JsonLd />
       <Preloader />
       <Navbar onOpenPortal={openPortal} onBookDemo={openDemo} />
 
-      <main>
+      <main className="overflow-x-clip">
         {/* ============================================================
             HERO — Deep Indigo Architectural Frame + Giant Watermark
            ============================================================ */}

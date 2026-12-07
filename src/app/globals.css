@@ -55,6 +55,7 @@ html {
   color: var(--text);
   font-family: var(--font-sans);
   scroll-behavior: auto;
+  overflow-x: clip;
 }
 
 html.lenis,
